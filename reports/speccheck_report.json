@@ -1,0 +1,550 @@
+{
+  "ambiguous_behaviors": [
+    {
+      "disagreement_count": 6,
+      "feature": "empty pattern"
+    },
+    {
+      "disagreement_count": 2,
+      "feature": "empty input"
+    },
+    {
+      "disagreement_count": 1,
+      "feature": "substring matching"
+    },
+    {
+      "disagreement_count": 1,
+      "feature": "star quantifier"
+    },
+    {
+      "disagreement_count": 1,
+      "feature": "plus quantifier"
+    },
+    {
+      "disagreement_count": 1,
+      "feature": "optional quantifier"
+    }
+  ],
+  "candidate_failure_summary": [
+    {
+      "candidate": "literal_fullmatch",
+      "error_count": 0,
+      "implementation_class": "literal_interpretation",
+      "minority_output_count": 3,
+      "seed_expected_mismatch_count": 2
+    },
+    {
+      "candidate": "python_re_search",
+      "error_count": 1,
+      "implementation_class": "substring_search",
+      "minority_output_count": 7,
+      "seed_expected_mismatch_count": 1
+    },
+    {
+      "candidate": "lite_recursive_fullmatch",
+      "error_count": 0,
+      "implementation_class": "independent_recursive_engine",
+      "minority_output_count": 1,
+      "seed_expected_mismatch_count": 0
+    },
+    {
+      "candidate": "python_re_fullmatch",
+      "error_count": 1,
+      "implementation_class": "stdlib_fullmatch",
+      "minority_output_count": 0,
+      "seed_expected_mismatch_count": 0
+    }
+  ],
+  "confidence_summary": {
+    "agreement_rate": 0.938,
+    "candidate_count": 4,
+    "case_count": 160,
+    "confidence": "medium",
+    "disagreement_count": 10,
+    "seed_expected_violation_count": 3,
+    "stable_case_count": 150
+  },
+  "minimal_counterexamples": [
+    {
+      "expected": false,
+      "expected_mismatches": [
+        "python_re_search"
+      ],
+      "features": [
+        "substring matching"
+      ],
+      "input": "ba",
+      "outputs": {
+        "match:false": [
+          "python_re_fullmatch",
+          "lite_recursive_fullmatch",
+          "literal_fullmatch"
+        ],
+        "match:true": [
+          "python_re_search"
+        ]
+      },
+      "pattern": "a",
+      "source": "seed"
+    },
+    {
+      "expected": true,
+      "expected_mismatches": [
+        "literal_fullmatch"
+      ],
+      "features": [
+        "empty input",
+        "star quantifier"
+      ],
+      "input": "",
+      "outputs": {
+        "match:false": [
+          "literal_fullmatch"
+        ],
+        "match:true": [
+          "python_re_fullmatch",
+          "lite_recursive_fullmatch",
+          "python_re_search"
+        ]
+      },
+      "pattern": "a*",
+      "source": "seed"
+    },
+    {
+      "expected": true,
+      "expected_mismatches": [
+        "literal_fullmatch"
+      ],
+      "features": [
+        "plus quantifier"
+      ],
+      "input": "aaa",
+      "outputs": {
+        "match:false": [
+          "literal_fullmatch"
+        ],
+        "match:true": [
+          "python_re_fullmatch",
+          "lite_recursive_fullmatch",
+          "python_re_search"
+        ]
+      },
+      "pattern": "a+",
+      "source": "seed"
+    },
+    {
+      "expected": null,
+      "expected_mismatches": [],
+      "features": [
+        "empty input",
+        "optional quantifier"
+      ],
+      "input": "",
+      "outputs": {
+        "error:PatternError:nothing to repeat at position 0": [
+          "python_re_fullmatch",
+          "python_re_search"
+        ],
+        "match:false": [
+          "lite_recursive_fullmatch",
+          "literal_fullmatch"
+        ]
+      },
+      "pattern": "?",
+      "source": "fuzz"
+    },
+    {
+      "expected": null,
+      "expected_mismatches": [],
+      "features": [
+        "empty pattern"
+      ],
+      "input": "a",
+      "outputs": {
+        "match:false": [
+          "python_re_fullmatch",
+          "lite_recursive_fullmatch",
+          "literal_fullmatch"
+        ],
+        "match:true": [
+          "python_re_search"
+        ]
+      },
+      "pattern": "",
+      "source": "fuzz"
+    },
+    {
+      "expected": null,
+      "expected_mismatches": [],
+      "features": [
+        "empty pattern"
+      ],
+      "input": "1",
+      "outputs": {
+        "match:false": [
+          "python_re_fullmatch",
+          "lite_recursive_fullmatch",
+          "literal_fullmatch"
+        ],
+        "match:true": [
+          "python_re_search"
+        ]
+      },
+      "pattern": "",
+      "source": "fuzz"
+    },
+    {
+      "expected": null,
+      "expected_mismatches": [],
+      "features": [
+        "empty pattern"
+      ],
+      "input": "b",
+      "outputs": {
+        "match:false": [
+          "python_re_fullmatch",
+          "lite_recursive_fullmatch",
+          "literal_fullmatch"
+        ],
+        "match:true": [
+          "python_re_search"
+        ]
+      },
+      "pattern": "",
+      "source": "fuzz"
+    },
+    {
+      "expected": null,
+      "expected_mismatches": [],
+      "features": [
+        "empty pattern"
+      ],
+      "input": ".",
+      "outputs": {
+        "match:false": [
+          "python_re_fullmatch",
+          "lite_recursive_fullmatch",
+          "literal_fullmatch"
+        ],
+        "match:true": [
+          "python_re_search"
+        ]
+      },
+      "pattern": "",
+      "source": "fuzz"
+    },
+    {
+      "expected": null,
+      "expected_mismatches": [],
+      "features": [
+        "empty pattern"
+      ],
+      "input": "c",
+      "outputs": {
+        "match:false": [
+          "python_re_fullmatch",
+          "lite_recursive_fullmatch",
+          "literal_fullmatch"
+        ],
+        "match:true": [
+          "python_re_search"
+        ]
+      },
+      "pattern": "",
+      "source": "fuzz"
+    },
+    {
+      "expected": null,
+      "expected_mismatches": [],
+      "features": [
+        "empty pattern"
+      ],
+      "input": "\n",
+      "outputs": {
+        "match:false": [
+          "python_re_fullmatch",
+          "lite_recursive_fullmatch",
+          "literal_fullmatch"
+        ],
+        "match:true": [
+          "python_re_search"
+        ]
+      },
+      "pattern": "",
+      "source": "fuzz"
+    }
+  ],
+  "spec": {
+    "declared_terms": [
+      "alternation",
+      "anchors",
+      "character classes",
+      "dot wildcard",
+      "empty input",
+      "escaping",
+      "full-string matching",
+      "invalid pattern handling",
+      "optional quantifier",
+      "plus quantifier",
+      "star quantifier"
+    ],
+    "domain": "regex",
+    "path": "examples/regex_spec.md",
+    "title": "Regex Matcher Spec"
+  },
+  "stable_behaviors": [
+    {
+      "input": "a",
+      "outcome": "match:true",
+      "pattern": "a",
+      "source": "seed"
+    },
+    {
+      "input": "",
+      "outcome": "match:false",
+      "pattern": ".",
+      "source": "seed"
+    },
+    {
+      "input": "",
+      "outcome": "match:true",
+      "pattern": "",
+      "source": "fuzz"
+    },
+    {
+      "input": "",
+      "outcome": "match:false",
+      "pattern": "a+",
+      "source": "fuzz"
+    },
+    {
+      "input": "a",
+      "outcome": "match:true",
+      "pattern": "^a$",
+      "source": "fuzz"
+    },
+    {
+      "input": "",
+      "outcome": "match:false",
+      "pattern": "a",
+      "source": "fuzz"
+    },
+    {
+      "input": "b",
+      "outcome": "match:false",
+      "pattern": "a",
+      "source": "fuzz"
+    },
+    {
+      "input": "bbb",
+      "outcome": "match:false",
+      "pattern": "a",
+      "source": "fuzz"
+    },
+    {
+      "input": ".",
+      "outcome": "match:false",
+      "pattern": "a",
+      "source": "fuzz"
+    },
+    {
+      "input": "1",
+      "outcome": "match:false",
+      "pattern": "a",
+      "source": "fuzz"
+    },
+    {
+      "input": "\n",
+      "outcome": "match:false",
+      "pattern": "a",
+      "source": "fuzz"
+    },
+    {
+      "input": "",
+      "outcome": "match:false",
+      "pattern": "b",
+      "source": "fuzz"
+    }
+  ],
+  "suggested_tests": [
+    {
+      "candidate_outputs": {
+        "match:false": [
+          "python_re_fullmatch",
+          "lite_recursive_fullmatch",
+          "literal_fullmatch"
+        ],
+        "match:true": [
+          "python_re_search"
+        ]
+      },
+      "input": "ba",
+      "kind": "regression",
+      "pattern": "a",
+      "reason": "At least one candidate disagrees with a seeded expected result.",
+      "suggested_expected": false
+    },
+    {
+      "candidate_outputs": {
+        "match:false": [
+          "literal_fullmatch"
+        ],
+        "match:true": [
+          "python_re_fullmatch",
+          "lite_recursive_fullmatch",
+          "python_re_search"
+        ]
+      },
+      "input": "",
+      "kind": "regression",
+      "pattern": "a*",
+      "reason": "At least one candidate disagrees with a seeded expected result.",
+      "suggested_expected": true
+    },
+    {
+      "candidate_outputs": {
+        "match:false": [
+          "literal_fullmatch"
+        ],
+        "match:true": [
+          "python_re_fullmatch",
+          "lite_recursive_fullmatch",
+          "python_re_search"
+        ]
+      },
+      "input": "aaa",
+      "kind": "regression",
+      "pattern": "a+",
+      "reason": "At least one candidate disagrees with a seeded expected result.",
+      "suggested_expected": true
+    },
+    {
+      "candidate_outputs": {
+        "error:PatternError:nothing to repeat at position 0": [
+          "python_re_fullmatch",
+          "python_re_search"
+        ],
+        "match:false": [
+          "lite_recursive_fullmatch",
+          "literal_fullmatch"
+        ]
+      },
+      "input": "",
+      "kind": "regression",
+      "pattern": "?",
+      "reason": "Candidates disagree despite this behavior being mentioned in the spec.",
+      "suggested_expected": null
+    },
+    {
+      "candidate_outputs": {
+        "match:false": [
+          "python_re_fullmatch",
+          "lite_recursive_fullmatch",
+          "literal_fullmatch"
+        ],
+        "match:true": [
+          "python_re_search"
+        ]
+      },
+      "input": "a",
+      "kind": "regression",
+      "pattern": "",
+      "reason": "Candidate disagreement touches underspecified behavior: empty pattern",
+      "suggested_expected": false
+    },
+    {
+      "candidate_outputs": {
+        "match:false": [
+          "python_re_fullmatch",
+          "lite_recursive_fullmatch",
+          "literal_fullmatch"
+        ],
+        "match:true": [
+          "python_re_search"
+        ]
+      },
+      "input": "1",
+      "kind": "regression",
+      "pattern": "",
+      "reason": "Candidate disagreement touches underspecified behavior: empty pattern",
+      "suggested_expected": false
+    },
+    {
+      "candidate_outputs": {
+        "match:false": [
+          "python_re_fullmatch",
+          "lite_recursive_fullmatch",
+          "literal_fullmatch"
+        ],
+        "match:true": [
+          "python_re_search"
+        ]
+      },
+      "input": "b",
+      "kind": "regression",
+      "pattern": "",
+      "reason": "Candidate disagreement touches underspecified behavior: empty pattern",
+      "suggested_expected": false
+    },
+    {
+      "candidate_outputs": {
+        "match:false": [
+          "python_re_fullmatch",
+          "lite_recursive_fullmatch",
+          "literal_fullmatch"
+        ],
+        "match:true": [
+          "python_re_search"
+        ]
+      },
+      "input": ".",
+      "kind": "regression",
+      "pattern": "",
+      "reason": "Candidate disagreement touches underspecified behavior: empty pattern",
+      "suggested_expected": false
+    },
+    {
+      "candidate_outputs": {
+        "match:false": [
+          "python_re_fullmatch",
+          "lite_recursive_fullmatch",
+          "literal_fullmatch"
+        ],
+        "match:true": [
+          "python_re_search"
+        ]
+      },
+      "input": "c",
+      "kind": "regression",
+      "pattern": "",
+      "reason": "Candidate disagreement touches underspecified behavior: empty pattern",
+      "suggested_expected": false
+    },
+    {
+      "candidate_outputs": {
+        "match:false": [
+          "python_re_fullmatch",
+          "lite_recursive_fullmatch",
+          "literal_fullmatch"
+        ],
+        "match:true": [
+          "python_re_search"
+        ]
+      },
+      "input": "\n",
+      "kind": "regression",
+      "pattern": "",
+      "reason": "Candidate disagreement touches underspecified behavior: empty pattern",
+      "suggested_expected": false
+    },
+    {
+      "feature": "empty pattern",
+      "kind": "spec-clarification",
+      "suggestion": "State expected behavior for empty pattern."
+    }
+  ],
+  "tool": "ensemble-speccheck",
+  "underspecified_spec_terms": [
+    "empty pattern"
+  ]
+}

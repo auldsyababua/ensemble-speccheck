@@ -1,0 +1,32 @@
+[
+  {
+    "pattern": "a",
+    "input": "a",
+    "expected": true,
+    "reason": "literal full-string match"
+  },
+  {
+    "pattern": "a",
+    "input": "ba",
+    "expected": false,
+    "reason": "substring should not be enough"
+  },
+  {
+    "pattern": "a*",
+    "input": "",
+    "expected": true,
+    "reason": "star permits zero repetitions"
+  },
+  {
+    "pattern": ".",
+    "input": "",
+    "expected": false,
+    "reason": "dot requires one character"
+  },
+  {
+    "pattern": "a+",
+    "input": "aaa",
+    "expected": true,
+    "reason": "plus permits repeated literal"
+  }
+]
