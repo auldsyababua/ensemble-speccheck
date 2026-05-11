@@ -1,0 +1,17 @@
+[
+  {
+    "name": "normalizes_email_and_tags",
+    "args": ["{\"id\": 1, \"email\": \" USER@Example.COM \", \"tags\": [\"paid\", \" paid \", \"\"]}"],
+    "expected": {"id": 1, "email": "user@example.com", "active": true, "tags": ["paid"]}
+  },
+  {
+    "name": "active_defaults_true",
+    "args": ["{\"id\": 2, \"email\": \"a@example.com\"}"],
+    "expected": {"id": 2, "email": "a@example.com", "active": true, "tags": []}
+  },
+  {
+    "name": "none_payload_rejected",
+    "args": [null],
+    "expected_error": "TypeError"
+  }
+]

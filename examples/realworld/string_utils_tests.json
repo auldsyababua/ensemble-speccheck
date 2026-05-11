@@ -1,0 +1,24 @@
+[
+  {
+    "name": "collapses_repeated_slashes",
+    "args": ["a//b"],
+    "expected": "a/b",
+    "reason": "Repeated separators commonly appear after joining route fragments."
+  },
+  {
+    "name": "keeps_absolute_prefix",
+    "args": ["/a//b"],
+    "expected": "/a/b"
+  },
+  {
+    "name": "preserves_trailing_when_requested",
+    "args": ["/a/b/", true],
+    "expected": "/a/b/"
+  },
+  {
+    "name": "none_becomes_empty",
+    "args": [null],
+    "expected": "",
+    "reason": "Existing callers pass optional route fragments."
+  }
+]

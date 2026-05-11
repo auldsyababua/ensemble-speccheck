@@ -1,0 +1,56 @@
+{
+  "mode": "spec_plus_implementation",
+  "target": {
+    "docstring": "Return retry delays between attempts for an exponential backoff policy.",
+    "name": "compute_backoff_delays",
+    "path": "/Users/colinaulds/Desktop/projects/ensemble-speccheck/examples/realworld/retry.py",
+    "ref": "examples/realworld/retry.py::compute_backoff_delays",
+    "signature": "compute_backoff_delays(max_attempts: 'int', base_delay: 'float' = 0.1, factor: 'float' = 2.0, max_delay: 'float' = 5.0) -> 'list[float]'"
+  },
+  "tests": [
+    {
+      "args": [
+        10,
+        0.1,
+        2.0,
+        5.0
+      ],
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected": [
+        0.1,
+        0.2,
+        0.4,
+        0.8,
+        1.6,
+        3.2,
+        5.0,
+        5.0,
+        5.0
+      ],
+      "expected_error": null,
+      "expected_repr": "[0.1, 0.2, 0.4, 0.8, 1.6, 3.2, 5.0, 5.0, 5.0]",
+      "kwargs": {},
+      "name": "test_speccheck_generated_max_attempts_10_2",
+      "why": "deduplication behavior produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        2,
+        1.2345,
+        2.0,
+        5.0
+      ],
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected": [
+        1.2345
+      ],
+      "expected_error": null,
+      "expected_repr": "[1.2345]",
+      "kwargs": {},
+      "name": "test_speccheck_generated_pair_39_3",
+      "why": "baseline behavior produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    }
+  ]
+}

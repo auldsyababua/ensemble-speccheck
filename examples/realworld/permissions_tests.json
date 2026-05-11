@@ -1,0 +1,22 @@
+[
+  {
+    "name": "public_read",
+    "args": [{"id": 1, "role": "user"}, {"owner_id": 2, "public": true}, "read"],
+    "expected": true
+  },
+  {
+    "name": "owner_write",
+    "args": [{"id": 1, "role": "user"}, {"owner_id": 1, "public": false}, "write"],
+    "expected": true
+  },
+  {
+    "name": "denied_admin",
+    "args": [{"id": 1, "role": "admin"}, {"owner_id": 2, "public": true, "denied_user_ids": [1]}, "delete"],
+    "expected": false
+  },
+  {
+    "name": "disabled_admin",
+    "args": [{"id": 1, "role": "admin", "disabled": true}, {"owner_id": 2, "public": true}, "read"],
+    "expected": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "name": "defaults_missing_scheme",
+    "args": ["example.com/a"],
+    "expected": {"scheme": "https", "host": "example.com", "port": null, "path": "/a", "query": ""}
+  },
+  {
+    "name": "lowercases_host",
+    "args": ["HTTP://Example.COM:80/A"],
+    "expected": {"scheme": "http", "host": "example.com", "port": 80, "path": "/A", "query": ""}
+  },
+  {
+    "name": "empty_url",
+    "args": [""],
+    "expected": {"scheme": "", "host": "", "port": null, "path": "", "query": ""}
+  }
+]

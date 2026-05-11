@@ -1,0 +1,28 @@
+[
+  {
+    "name": "parses_simple_pairs",
+    "args": ["a=1&b=2"],
+    "expected": {"a": "1", "b": "2"}
+  },
+  {
+    "name": "preserves_repeated_keys",
+    "args": ["a=1&a=2"],
+    "expected": {"a": ["1", "2"]}
+  },
+  {
+    "name": "preserves_duplicate_values",
+    "args": ["a=1&a=1"],
+    "expected": {"a": ["1", "1"]},
+    "reason": "Duplicate values matter for some filters and signed callback payloads."
+  },
+  {
+    "name": "keeps_blank_when_requested",
+    "args": ["empty=&flag", true],
+    "expected": {"empty": "", "flag": ""}
+  },
+  {
+    "name": "none_is_empty_query",
+    "args": [null],
+    "expected": {}
+  }
+]

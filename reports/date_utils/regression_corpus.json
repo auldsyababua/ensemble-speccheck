@@ -1,0 +1,82 @@
+{
+  "mode": "spec_plus_implementation",
+  "target": {
+    "docstring": "Parse a date/time string and return a normalized ISO timestamp.",
+    "name": "parse_date",
+    "path": "/Users/colinaulds/Desktop/projects/ensemble-speccheck/examples/realworld/date_utils.py",
+    "ref": "examples/realworld/date_utils.py::parse_date",
+    "signature": "parse_date(value: 'str | None', assume_utc: 'bool' = True) -> 'str | None'"
+  },
+  "tests": [
+    {
+      "args": [
+        "2024-01-02",
+        true
+      ],
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected": "2024-01-02T00:00:00+00:00",
+      "expected_error": null,
+      "expected_repr": "'2024-01-02T00:00:00+00:00'",
+      "kwargs": {},
+      "name": "test_speccheck_generated_value_5_3",
+      "why": "date-only parsing semantics produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        "2024-02-29",
+        true
+      ],
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected": "2024-02-29T00:00:00+00:00",
+      "expected_error": null,
+      "expected_repr": "'2024-02-29T00:00:00+00:00'",
+      "kwargs": {},
+      "name": "test_speccheck_generated_value_6_4",
+      "why": "date-only parsing semantics produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        "2024-01-02T03:04:05",
+        true
+      ],
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected": "2024-01-02T03:04:05+00:00",
+      "expected_error": null,
+      "expected_repr": "'2024-01-02T03:04:05+00:00'",
+      "kwargs": {},
+      "name": "test_speccheck_generated_value_8_5",
+      "why": "baseline behavior produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        "2024-01-02T03:04:05+0000",
+        true
+      ],
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected": "2024-01-02T03:04:05+00:00",
+      "expected_error": null,
+      "expected_repr": "'2024-01-02T03:04:05+00:00'",
+      "kwargs": {},
+      "name": "test_speccheck_generated_value_9_6",
+      "why": "timezone handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        null,
+        true
+      ],
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected": null,
+      "expected_error": null,
+      "expected_repr": "None",
+      "kwargs": {},
+      "name": "test_speccheck_generated_value_12_7",
+      "why": "None/null handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    }
+  ]
+}

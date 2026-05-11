@@ -1,0 +1,350 @@
+{
+  "ambiguity_analysis": [
+    {
+      "confidence_score": 0.5,
+      "disagreement_count": 1,
+      "example": "args=['{\"id\": 1, \"email\": \" USER@Example.COM \", \"tags\": [\"paid\", \" paid \", \"\"]}'], kwargs={}",
+      "feature": "empty value handling",
+      "message": "Behavior around empty value handling appears underspecified."
+    },
+    {
+      "confidence_score": 0.5,
+      "disagreement_count": 1,
+      "example": "args=['{\"id\": 1, \"email\": \" USER@Example.COM \", \"tags\": [\"paid\", \" paid \", \"\"]}'], kwargs={}",
+      "feature": "deduplication behavior",
+      "message": "Ordering and duplicate preservation differ across plausible outputs."
+    },
+    {
+      "confidence_score": 0.5,
+      "disagreement_count": 1,
+      "example": "args=['{\"id\": 2, \"email\": \"a@example.com\"}'], kwargs={}",
+      "feature": "baseline behavior",
+      "message": "Behavior around baseline behavior appears underspecified."
+    },
+    {
+      "confidence_score": 0.5,
+      "disagreement_count": 1,
+      "example": "args=[None], kwargs={}",
+      "feature": "None/null handling",
+      "message": "None/null handling is not pinned down by tests or spec text."
+    },
+    {
+      "confidence_score": 0.5,
+      "disagreement_count": 1,
+      "example": "args=[None], kwargs={}",
+      "feature": "exception behavior",
+      "message": "Behavior around exception behavior appears underspecified."
+    }
+  ],
+  "candidate_failure_summary": [
+    {
+      "candidate": "ast_compare_boundary_flip",
+      "description": "AST-level mutation of parse_user_record: ast compare boundary flip.",
+      "error_count": 3,
+      "expected_mismatch_count": 2,
+      "implementation_class": "boundary_condition_change",
+      "minority_output_count": 2
+    },
+    {
+      "candidate": "none_as_empty_string",
+      "description": "Treats None inputs as empty strings before calling the target.",
+      "error_count": 1,
+      "expected_mismatch_count": 1,
+      "implementation_class": "none_handling_change",
+      "minority_output_count": 1
+    },
+    {
+      "candidate": "ast_bool_operator_flip",
+      "description": "AST-level mutation of parse_user_record: ast bool operator flip.",
+      "error_count": 1,
+      "expected_mismatch_count": 1,
+      "implementation_class": "boolean_logic_change",
+      "minority_output_count": 1
+    },
+    {
+      "candidate": "target_implementation",
+      "description": "The imported target function.",
+      "error_count": 1,
+      "expected_mismatch_count": 0,
+      "implementation_class": "real_implementation",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "none_is_invalid",
+      "description": "Raises TypeError when any input contains None.",
+      "error_count": 1,
+      "expected_mismatch_count": 0,
+      "implementation_class": "none_handling_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "strip_string_inputs",
+      "description": "Strips leading and trailing whitespace from all string inputs.",
+      "error_count": 1,
+      "expected_mismatch_count": 0,
+      "implementation_class": "whitespace_normalization_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "casefold_string_inputs",
+      "description": "Case-folds string inputs before calling the target.",
+      "error_count": 1,
+      "expected_mismatch_count": 0,
+      "implementation_class": "unicode_case_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "ascii_fold_string_output",
+      "description": "Normalizes Unicode output to ASCII-compatible text.",
+      "error_count": 1,
+      "expected_mismatch_count": 0,
+      "implementation_class": "unicode_normalization_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "sort_collection_output",
+      "description": "Sorts list-like and mapping-like output recursively.",
+      "error_count": 1,
+      "expected_mismatch_count": 0,
+      "implementation_class": "ordering_instability_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "dedupe_sequence_output",
+      "description": "Removes repeated values from list-like output recursively.",
+      "error_count": 1,
+      "expected_mismatch_count": 0,
+      "implementation_class": "deduplication_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "round_float_output",
+      "description": "Rounds floating-point output recursively to two decimal places.",
+      "error_count": 1,
+      "expected_mismatch_count": 0,
+      "implementation_class": "float_precision_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "ast_string_empty_boundary",
+      "description": "AST-level mutation of parse_user_record: ast string empty boundary.",
+      "error_count": 1,
+      "expected_mismatch_count": 0,
+      "implementation_class": "edge_case_handling_change",
+      "minority_output_count": 0
+    }
+  ],
+  "confidence_summary": {
+    "candidate_count": 12,
+    "candidate_expected_mismatch_count": 3,
+    "case_count": 8,
+    "confidence": "exploratory",
+    "disagreement_count": 3,
+    "expected_violation_count": 0,
+    "finding_counts": {
+      "weak disagreement": 3
+    },
+    "high_confidence_count": 0,
+    "stable_case_count": 5
+  },
+  "minimal_counterexamples": [
+    {
+      "case": {
+        "args": [
+          "{\"id\": 1, \"email\": \" USER@Example.COM \", \"tags\": [\"paid\", \" paid \", \"\"]}"
+        ],
+        "kwargs": {},
+        "name": "normalizes_email_and_tags",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.5,
+      "expected_mismatches": [
+        "ast_compare_boundary_flip",
+        "ast_bool_operator_flip"
+      ],
+      "features": [
+        "empty value handling",
+        "deduplication behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:TypeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'active': True, 'email': 'user@example.com', 'id': 1, 'tags': ['paid', 'paid', '']}": [
+          "ast_bool_operator_flip"
+        ],
+        "value:{'active': True, 'email': 'user@example.com', 'id': 1, 'tags': ['paid']}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_string_empty_boundary"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "{\"id\": 2, \"email\": \"a@example.com\"}"
+        ],
+        "kwargs": {},
+        "name": "active_defaults_true",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.5,
+      "expected_mismatches": [
+        "ast_compare_boundary_flip"
+      ],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:TypeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'active': True, 'email': 'a@example.com', 'id': 2, 'tags': []}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip",
+          "ast_string_empty_boundary"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          null
+        ],
+        "kwargs": {},
+        "name": "none_payload_rejected",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.5,
+      "expected_mismatches": [
+        "none_as_empty_string"
+      ],
+      "features": [
+        "None/null handling",
+        "exception behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:JSONDecodeError": [
+          "none_as_empty_string"
+        ],
+        "error:TypeError": [
+          "target_implementation",
+          "none_is_invalid",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip",
+          "ast_string_empty_boundary"
+        ]
+      }
+    }
+  ],
+  "mode": "spec_plus_implementation",
+  "seed": 7,
+  "spec": {
+    "declared_terms": [
+      "invalid pattern handling"
+    ],
+    "domain": "generic",
+    "path": "examples/realworld/serializer_spec.md",
+    "title": "Serializer / Deserializer Behavior"
+  },
+  "stable_behaviors": [
+    {
+      "args": [
+        {}
+      ],
+      "case": "generated_baseline",
+      "kwargs": {},
+      "reason": "baseline generated from function signature",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        {
+          "id": 1,
+          "role": "user"
+        }
+      ],
+      "case": "generated_payload_5",
+      "kwargs": {},
+      "reason": "payload generated edge value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        {
+          "id": 1,
+          "role": "admin"
+        }
+      ],
+      "case": "generated_payload_6",
+      "kwargs": {},
+      "reason": "payload generated edge value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        {
+          "id": 2,
+          "role": "owner"
+        }
+      ],
+      "case": "generated_payload_7",
+      "kwargs": {},
+      "reason": "payload generated edge value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        {
+          "disabled": true
+        }
+      ],
+      "case": "generated_payload_8",
+      "kwargs": {},
+      "reason": "payload generated edge value",
+      "source": "fuzz"
+    }
+  ],
+  "suggested_tests": [],
+  "target": {
+    "docstring": "Deserialize a user JSON payload and normalize fields for storage.",
+    "name": "parse_user_record",
+    "path": "/Users/colinaulds/Desktop/projects/ensemble-speccheck/examples/realworld/serializer.py",
+    "ref": "examples/realworld/serializer.py::parse_user_record",
+    "signature": "parse_user_record(payload: 'str | bytes | None') -> 'dict[str, object]'"
+  },
+  "tests_path": "examples/realworld/serializer_tests.json",
+  "tool": "ensemble-speccheck",
+  "workflow": "python_function"
+}

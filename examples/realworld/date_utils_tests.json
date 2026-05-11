@@ -1,0 +1,17 @@
+[
+  {
+    "name": "date_only_assumes_utc_midnight",
+    "args": ["2024-01-02"],
+    "expected": "2024-01-02T00:00:00+00:00"
+  },
+  {
+    "name": "z_suffix_becomes_utc_offset",
+    "args": ["2024-01-02T03:04:05Z"],
+    "expected": "2024-01-02T03:04:05+00:00"
+  },
+  {
+    "name": "invalid_date_is_none",
+    "args": ["2023-02-29"],
+    "expected": null
+  }
+]

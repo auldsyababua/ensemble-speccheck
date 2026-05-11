@@ -1,0 +1,11 @@
+{
+  "mode": "spec_plus_implementation",
+  "target": {
+    "docstring": "Deserialize a user JSON payload and normalize fields for storage.",
+    "name": "parse_user_record",
+    "path": "/Users/colinaulds/Desktop/projects/ensemble-speccheck/examples/realworld/serializer.py",
+    "ref": "examples/realworld/serializer.py::parse_user_record",
+    "signature": "parse_user_record(payload: 'str | bytes | None') -> 'dict[str, object]'"
+  },
+  "tests": []
+}

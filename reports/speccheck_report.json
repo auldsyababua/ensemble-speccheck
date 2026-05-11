@@ -1,550 +1,1171 @@
 {
-  "ambiguous_behaviors": [
+  "ambiguity_analysis": [
     {
-      "disagreement_count": 6,
-      "feature": "empty pattern"
+      "confidence_score": 0.4,
+      "disagreement_count": 4,
+      "example": "args=['a/b', False], kwargs={}",
+      "feature": "baseline behavior",
+      "message": "Behavior around baseline behavior appears underspecified."
     },
     {
+      "confidence_score": 0.7,
+      "disagreement_count": 3,
+      "example": "args=['a//b'], kwargs={}",
+      "feature": "repeated or platform separators",
+      "message": "Behavior around repeated slashes or platform separators appears underspecified."
+    },
+    {
+      "confidence_score": 0.7,
+      "disagreement_count": 3,
+      "example": "args=['/a/b/', True], kwargs={}",
+      "feature": "trailing separator semantics",
+      "message": "Behavior around trailing separator semantics appears underspecified."
+    },
+    {
+      "confidence_score": 0.7,
       "disagreement_count": 2,
-      "feature": "empty input"
+      "example": "args=[None], kwargs={}",
+      "feature": "None/null handling",
+      "message": "None/null handling is not pinned down by tests or spec text."
     },
     {
-      "disagreement_count": 1,
-      "feature": "substring matching"
+      "confidence_score": 0.7,
+      "disagreement_count": 2,
+      "example": "args=[None], kwargs={}",
+      "feature": "exception behavior",
+      "message": "Behavior around exception behavior appears underspecified."
     },
     {
-      "disagreement_count": 1,
-      "feature": "star quantifier"
+      "confidence_score": 0.4,
+      "disagreement_count": 2,
+      "example": "args=['', False], kwargs={}",
+      "feature": "empty value handling",
+      "message": "Behavior around empty value handling appears underspecified."
     },
     {
+      "confidence_score": 0.6,
       "disagreement_count": 1,
-      "feature": "plus quantifier"
+      "example": "args=['a/../b', False], kwargs={}",
+      "feature": "dot segment semantics",
+      "message": "Behavior around dot segment semantics appears underspecified."
     },
     {
+      "confidence_score": 0.6,
       "disagreement_count": 1,
-      "feature": "optional quantifier"
+      "example": "args=['\u00fcmlaut/\u00df', False], kwargs={}",
+      "feature": "Unicode handling",
+      "message": "Behavior around Unicode handling appears underspecified."
     }
   ],
   "candidate_failure_summary": [
     {
-      "candidate": "literal_fullmatch",
+      "candidate": "ast_string_empty_boundary",
+      "description": "AST-level mutation of normalize_path: ast string empty boundary.",
+      "error_count": 14,
+      "expected_mismatch_count": 4,
+      "implementation_class": "edge_case_handling_change",
+      "minority_output_count": 16
+    },
+    {
+      "candidate": "ast_compare_boundary_flip",
+      "description": "AST-level mutation of normalize_path: ast compare boundary flip.",
+      "error_count": 2,
+      "expected_mismatch_count": 4,
+      "implementation_class": "boundary_condition_change",
+      "minority_output_count": 14
+    },
+    {
+      "candidate": "ast_bool_operator_flip",
+      "description": "AST-level mutation of normalize_path: ast bool operator flip.",
       "error_count": 0,
-      "implementation_class": "literal_interpretation",
-      "minority_output_count": 3,
-      "seed_expected_mismatch_count": 2
+      "expected_mismatch_count": 3,
+      "implementation_class": "boolean_logic_change",
+      "minority_output_count": 10
     },
     {
-      "candidate": "python_re_search",
-      "error_count": 1,
-      "implementation_class": "substring_search",
-      "minority_output_count": 7,
-      "seed_expected_mismatch_count": 1
+      "candidate": "posixpath_normpath_candidate",
+      "description": "Uses posixpath.normpath-style dot and dot-dot semantics.",
+      "error_count": 2,
+      "expected_mismatch_count": 2,
+      "implementation_class": "independent_path_normalizer",
+      "minority_output_count": 3
     },
     {
-      "candidate": "lite_recursive_fullmatch",
+      "candidate": "preserve_empty_path_segments_candidate",
+      "description": "Preserves repeated separator empty segments instead of deduping them.",
       "error_count": 0,
-      "implementation_class": "independent_recursive_engine",
-      "minority_output_count": 1,
-      "seed_expected_mismatch_count": 0
+      "expected_mismatch_count": 2,
+      "implementation_class": "edge_case_handling_change",
+      "minority_output_count": 3
     },
     {
-      "candidate": "python_re_fullmatch",
-      "error_count": 1,
-      "implementation_class": "stdlib_fullmatch",
-      "minority_output_count": 0,
-      "seed_expected_mismatch_count": 0
+      "candidate": "none_is_invalid",
+      "description": "Raises TypeError when any input contains None.",
+      "error_count": 2,
+      "expected_mismatch_count": 1,
+      "implementation_class": "none_handling_change",
+      "minority_output_count": 2
+    },
+    {
+      "candidate": "drop_trailing_separator_output",
+      "description": "Removes trailing slash output except for root.",
+      "error_count": 0,
+      "expected_mismatch_count": 1,
+      "implementation_class": "boundary_condition_change",
+      "minority_output_count": 1
+    },
+    {
+      "candidate": "casefold_string_inputs",
+      "description": "Case-folds string inputs before calling the target.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "unicode_case_change",
+      "minority_output_count": 1
+    },
+    {
+      "candidate": "ascii_fold_string_output",
+      "description": "Normalizes Unicode output to ASCII-compatible text.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "unicode_normalization_change",
+      "minority_output_count": 1
+    },
+    {
+      "candidate": "target_implementation",
+      "description": "The imported target function.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "real_implementation",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "none_as_empty_string",
+      "description": "Treats None inputs as empty strings before calling the target.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "none_handling_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "strip_string_inputs",
+      "description": "Strips leading and trailing whitespace from all string inputs.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "whitespace_normalization_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "sort_collection_output",
+      "description": "Sorts list-like and mapping-like output recursively.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "ordering_instability_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "dedupe_sequence_output",
+      "description": "Removes repeated values from list-like output recursively.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "deduplication_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "round_float_output",
+      "description": "Rounds floating-point output recursively to two decimal places.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "float_precision_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "preserve_trailing_separator_output",
+      "description": "Preserves a trailing slash when the first string input has one.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "boundary_condition_change",
+      "minority_output_count": 0
     }
   ],
   "confidence_summary": {
-    "agreement_rate": 0.938,
-    "candidate_count": 4,
-    "case_count": 160,
-    "confidence": "medium",
-    "disagreement_count": 10,
-    "seed_expected_violation_count": 3,
-    "stable_case_count": 150
+    "candidate_count": 16,
+    "candidate_expected_mismatch_count": 4,
+    "case_count": 21,
+    "confidence": "exploratory",
+    "disagreement_count": 16,
+    "expected_violation_count": 0,
+    "finding_counts": {
+      "likely ambiguity": 3,
+      "weak disagreement": 13
+    },
+    "high_confidence_count": 0,
+    "stable_case_count": 5
   },
   "minimal_counterexamples": [
     {
-      "expected": false,
+      "case": {
+        "args": [
+          "a//b"
+        ],
+        "kwargs": {},
+        "name": "collapses_repeated_slashes",
+        "reason": "Repeated separators commonly appear after joining route fragments.",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.7,
       "expected_mismatches": [
-        "python_re_search"
+        "preserve_empty_path_segments_candidate",
+        "ast_compare_boundary_flip",
+        "ast_bool_operator_flip",
+        "ast_string_empty_boundary"
       ],
       "features": [
-        "substring matching"
+        "repeated or platform separators"
       ],
-      "input": "ba",
+      "finding_type": "weak disagreement",
       "outputs": {
-        "match:false": [
-          "python_re_fullmatch",
-          "lite_recursive_fullmatch",
-          "literal_fullmatch"
+        "error:ValueError": [
+          "ast_string_empty_boundary"
         ],
-        "match:true": [
-          "python_re_search"
+        "value:''": [
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ],
+        "value:'a//b'": [
+          "preserve_empty_path_segments_candidate"
+        ],
+        "value:'a/b'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_trailing_separator_output",
+          "preserve_trailing_separator_output",
+          "posixpath_normpath_candidate"
         ]
-      },
-      "pattern": "a",
-      "source": "seed"
+      }
     },
     {
-      "expected": true,
+      "case": {
+        "args": [
+          "/a//b"
+        ],
+        "kwargs": {},
+        "name": "keeps_absolute_prefix",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.7,
       "expected_mismatches": [
-        "literal_fullmatch"
+        "preserve_empty_path_segments_candidate",
+        "ast_compare_boundary_flip",
+        "ast_bool_operator_flip",
+        "ast_string_empty_boundary"
       ],
       "features": [
-        "empty input",
-        "star quantifier"
+        "repeated or platform separators"
       ],
-      "input": "",
+      "finding_type": "weak disagreement",
       "outputs": {
-        "match:false": [
-          "literal_fullmatch"
+        "error:ValueError": [
+          "ast_string_empty_boundary"
         ],
-        "match:true": [
-          "python_re_fullmatch",
-          "lite_recursive_fullmatch",
-          "python_re_search"
+        "value:''": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:'/'": [
+          "ast_bool_operator_flip"
+        ],
+        "value:'/a//b'": [
+          "preserve_empty_path_segments_candidate"
+        ],
+        "value:'/a/b'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_trailing_separator_output",
+          "preserve_trailing_separator_output",
+          "posixpath_normpath_candidate"
         ]
-      },
-      "pattern": "a*",
-      "source": "seed"
+      }
     },
     {
-      "expected": true,
+      "case": {
+        "args": [
+          "/a/b/",
+          true
+        ],
+        "kwargs": {},
+        "name": "preserves_trailing_when_requested",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.7,
       "expected_mismatches": [
-        "literal_fullmatch"
+        "drop_trailing_separator_output",
+        "posixpath_normpath_candidate",
+        "ast_compare_boundary_flip",
+        "ast_bool_operator_flip",
+        "ast_string_empty_boundary"
       ],
       "features": [
-        "plus quantifier"
+        "trailing separator semantics"
       ],
-      "input": "aaa",
+      "finding_type": "weak disagreement",
       "outputs": {
-        "match:false": [
-          "literal_fullmatch"
+        "error:ValueError": [
+          "ast_string_empty_boundary"
         ],
-        "match:true": [
-          "python_re_fullmatch",
-          "lite_recursive_fullmatch",
-          "python_re_search"
+        "value:''": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:'/'": [
+          "ast_bool_operator_flip"
+        ],
+        "value:'/a/b'": [
+          "drop_trailing_separator_output",
+          "posixpath_normpath_candidate"
+        ],
+        "value:'/a/b/'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "preserve_trailing_separator_output",
+          "preserve_empty_path_segments_candidate"
         ]
-      },
-      "pattern": "a+",
-      "source": "seed"
+      }
     },
     {
-      "expected": null,
-      "expected_mismatches": [],
-      "features": [
-        "empty input",
-        "optional quantifier"
-      ],
-      "input": "",
-      "outputs": {
-        "error:PatternError:nothing to repeat at position 0": [
-          "python_re_fullmatch",
-          "python_re_search"
+      "case": {
+        "args": [
+          null
         ],
-        "match:false": [
-          "lite_recursive_fullmatch",
-          "literal_fullmatch"
-        ]
+        "kwargs": {},
+        "name": "none_becomes_empty",
+        "reason": "Existing callers pass optional route fragments.",
+        "source": "tests"
       },
-      "pattern": "?",
-      "source": "fuzz"
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.7,
+      "expected_mismatches": [
+        "none_is_invalid",
+        "posixpath_normpath_candidate",
+        "ast_compare_boundary_flip",
+        "ast_string_empty_boundary"
+      ],
+      "features": [
+        "None/null handling",
+        "exception behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:AttributeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "error:TypeError": [
+          "none_is_invalid",
+          "posixpath_normpath_candidate"
+        ],
+        "value:''": [
+          "target_implementation",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_trailing_separator_output",
+          "preserve_trailing_separator_output",
+          "preserve_empty_path_segments_candidate",
+          "ast_bool_operator_flip"
+        ],
+        "value:None": [
+          "ast_string_empty_boundary"
+        ]
+      }
     },
     {
-      "expected": null,
+      "case": {
+        "args": [
+          "",
+          false
+        ],
+        "kwargs": {},
+        "name": "generated_path_7",
+        "reason": "path generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
       "expected_mismatches": [],
       "features": [
-        "empty pattern"
+        "empty value handling"
       ],
-      "input": "a",
+      "finding_type": "weak disagreement",
       "outputs": {
-        "match:false": [
-          "python_re_fullmatch",
-          "lite_recursive_fullmatch",
-          "literal_fullmatch"
+        "error:ValueError": [
+          "ast_string_empty_boundary"
         ],
-        "match:true": [
-          "python_re_search"
+        "value:''": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_trailing_separator_output",
+          "preserve_trailing_separator_output",
+          "posixpath_normpath_candidate",
+          "preserve_empty_path_segments_candidate",
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
         ]
-      },
-      "pattern": "",
-      "source": "fuzz"
+      }
     },
     {
-      "expected": null,
+      "case": {
+        "args": [
+          "a/b",
+          false
+        ],
+        "kwargs": {},
+        "name": "generated_path_10",
+        "reason": "path separator normalization",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
       "expected_mismatches": [],
       "features": [
-        "empty pattern"
+        "baseline behavior"
       ],
-      "input": "1",
+      "finding_type": "weak disagreement",
       "outputs": {
-        "match:false": [
-          "python_re_fullmatch",
-          "lite_recursive_fullmatch",
-          "literal_fullmatch"
+        "error:ValueError": [
+          "ast_string_empty_boundary"
         ],
-        "match:true": [
-          "python_re_search"
+        "value:''": [
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ],
+        "value:'a/b'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_trailing_separator_output",
+          "preserve_trailing_separator_output",
+          "posixpath_normpath_candidate",
+          "preserve_empty_path_segments_candidate"
         ]
-      },
-      "pattern": "",
-      "source": "fuzz"
+      }
     },
     {
-      "expected": null,
+      "case": {
+        "args": [
+          "/a/b",
+          false
+        ],
+        "kwargs": {},
+        "name": "generated_path_11",
+        "reason": "path separator normalization",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
       "expected_mismatches": [],
       "features": [
-        "empty pattern"
+        "baseline behavior"
       ],
-      "input": "b",
+      "finding_type": "weak disagreement",
       "outputs": {
-        "match:false": [
-          "python_re_fullmatch",
-          "lite_recursive_fullmatch",
-          "literal_fullmatch"
+        "error:ValueError": [
+          "ast_string_empty_boundary"
         ],
-        "match:true": [
-          "python_re_search"
+        "value:''": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:'/'": [
+          "ast_bool_operator_flip"
+        ],
+        "value:'/a/b'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_trailing_separator_output",
+          "preserve_trailing_separator_output",
+          "posixpath_normpath_candidate",
+          "preserve_empty_path_segments_candidate"
         ]
-      },
-      "pattern": "",
-      "source": "fuzz"
+      }
     },
     {
-      "expected": null,
+      "case": {
+        "args": [
+          "a/../b",
+          false
+        ],
+        "kwargs": {},
+        "name": "generated_path_15",
+        "reason": "path generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
       "expected_mismatches": [],
       "features": [
-        "empty pattern"
+        "dot segment semantics"
       ],
-      "input": ".",
+      "finding_type": "likely ambiguity",
       "outputs": {
-        "match:false": [
-          "python_re_fullmatch",
-          "lite_recursive_fullmatch",
-          "literal_fullmatch"
+        "error:ValueError": [
+          "ast_string_empty_boundary"
         ],
-        "match:true": [
-          "python_re_search"
+        "value:''": [
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ],
+        "value:'a/../b'": [
+          "preserve_empty_path_segments_candidate"
+        ],
+        "value:'b'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_trailing_separator_output",
+          "preserve_trailing_separator_output",
+          "posixpath_normpath_candidate"
         ]
-      },
-      "pattern": "",
-      "source": "fuzz"
+      }
     },
     {
-      "expected": null,
+      "case": {
+        "args": [
+          "\u00fcmlaut/\u00df",
+          false
+        ],
+        "kwargs": {},
+        "name": "generated_path_16",
+        "reason": "path Unicode handling",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
       "expected_mismatches": [],
       "features": [
-        "empty pattern"
+        "Unicode handling"
       ],
-      "input": "c",
+      "finding_type": "likely ambiguity",
       "outputs": {
-        "match:false": [
-          "python_re_fullmatch",
-          "lite_recursive_fullmatch",
-          "literal_fullmatch"
+        "error:ValueError": [
+          "ast_string_empty_boundary"
         ],
-        "match:true": [
-          "python_re_search"
+        "value:''": [
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ],
+        "value:'umlaut/'": [
+          "ascii_fold_string_output"
+        ],
+        "value:'\u00fcmlaut/ss'": [
+          "casefold_string_inputs"
+        ],
+        "value:'\u00fcmlaut/\u00df'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_trailing_separator_output",
+          "preserve_trailing_separator_output",
+          "posixpath_normpath_candidate",
+          "preserve_empty_path_segments_candidate"
         ]
-      },
-      "pattern": "",
-      "source": "fuzz"
+      }
     },
     {
-      "expected": null,
+      "case": {
+        "args": [
+          null,
+          false
+        ],
+        "kwargs": {},
+        "name": "generated_path_17",
+        "reason": "path None/null handling",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
       "expected_mismatches": [],
       "features": [
-        "empty pattern"
+        "None/null handling",
+        "exception behavior"
       ],
-      "input": "\n",
+      "finding_type": "likely ambiguity",
       "outputs": {
-        "match:false": [
-          "python_re_fullmatch",
-          "lite_recursive_fullmatch",
-          "literal_fullmatch"
+        "error:AttributeError": [
+          "ast_compare_boundary_flip"
         ],
-        "match:true": [
-          "python_re_search"
+        "error:TypeError": [
+          "none_is_invalid",
+          "posixpath_normpath_candidate"
+        ],
+        "value:''": [
+          "target_implementation",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_trailing_separator_output",
+          "preserve_trailing_separator_output",
+          "preserve_empty_path_segments_candidate",
+          "ast_bool_operator_flip"
+        ],
+        "value:None": [
+          "ast_string_empty_boundary"
         ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "",
+          true
+        ],
+        "kwargs": {},
+        "name": "generated_pair_20",
+        "reason": "paired boundary values from signature",
+        "source": "fuzz"
       },
-      "pattern": "",
-      "source": "fuzz"
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "empty value handling"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:ValueError": [
+          "ast_string_empty_boundary"
+        ],
+        "value:''": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_trailing_separator_output",
+          "preserve_trailing_separator_output",
+          "posixpath_normpath_candidate",
+          "preserve_empty_path_segments_candidate",
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "/",
+          false
+        ],
+        "kwargs": {},
+        "name": "generated_path_6",
+        "reason": "path generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "trailing separator semantics"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:ValueError": [
+          "ast_string_empty_boundary"
+        ],
+        "value:''": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:'/'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_trailing_separator_output",
+          "preserve_trailing_separator_output",
+          "posixpath_normpath_candidate",
+          "preserve_empty_path_segments_candidate",
+          "ast_bool_operator_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "./a",
+          false
+        ],
+        "kwargs": {},
+        "name": "generated_path_8",
+        "reason": "path generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:ValueError": [
+          "ast_string_empty_boundary"
+        ],
+        "value:''": [
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ],
+        "value:'a'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_trailing_separator_output",
+          "preserve_trailing_separator_output",
+          "posixpath_normpath_candidate",
+          "preserve_empty_path_segments_candidate"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "a\\b",
+          false
+        ],
+        "kwargs": {},
+        "name": "generated_path_13",
+        "reason": "path separator normalization",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "repeated or platform separators"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:ValueError": [
+          "ast_string_empty_boundary"
+        ],
+        "value:''": [
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ],
+        "value:'a/b'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_trailing_separator_output",
+          "preserve_trailing_separator_output",
+          "posixpath_normpath_candidate",
+          "preserve_empty_path_segments_candidate"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "/",
+          true
+        ],
+        "kwargs": {},
+        "name": "generated_pair_19",
+        "reason": "paired boundary values from signature",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "trailing separator semantics"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:ValueError": [
+          "ast_string_empty_boundary"
+        ],
+        "value:''": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:'/'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_trailing_separator_output",
+          "preserve_trailing_separator_output",
+          "posixpath_normpath_candidate",
+          "preserve_empty_path_segments_candidate",
+          "ast_bool_operator_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "./a",
+          true
+        ],
+        "kwargs": {},
+        "name": "generated_pair_21",
+        "reason": "paired boundary values from signature",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:ValueError": [
+          "ast_string_empty_boundary"
+        ],
+        "value:''": [
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ],
+        "value:'a'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_trailing_separator_output",
+          "preserve_trailing_separator_output",
+          "posixpath_normpath_candidate",
+          "preserve_empty_path_segments_candidate"
+        ]
+      }
     }
   ],
+  "mode": "spec_plus_implementation",
+  "seed": 7,
   "spec": {
     "declared_terms": [
-      "alternation",
-      "anchors",
-      "character classes",
       "dot wildcard",
       "empty input",
-      "escaping",
-      "full-string matching",
-      "invalid pattern handling",
-      "optional quantifier",
-      "plus quantifier",
-      "star quantifier"
+      "escaping"
     ],
-    "domain": "regex",
-    "path": "examples/regex_spec.md",
-    "title": "Regex Matcher Spec"
+    "domain": "generic",
+    "path": "examples/realworld/string_utils_spec.md",
+    "title": "Path Normalization"
   },
   "stable_behaviors": [
     {
-      "input": "a",
-      "outcome": "match:true",
-      "pattern": "a",
-      "source": "seed"
-    },
-    {
-      "input": "",
-      "outcome": "match:false",
-      "pattern": ".",
-      "source": "seed"
-    },
-    {
-      "input": "",
-      "outcome": "match:true",
-      "pattern": "",
+      "args": [
+        ".",
+        false
+      ],
+      "case": "generated_path_7",
+      "kwargs": {},
+      "reason": "path generated edge value",
       "source": "fuzz"
     },
     {
-      "input": "",
-      "outcome": "match:false",
-      "pattern": "a+",
+      "args": [
+        "a//b",
+        false
+      ],
+      "case": "generated_path_10",
+      "kwargs": {},
+      "reason": "path separator normalization",
       "source": "fuzz"
     },
     {
-      "input": "a",
-      "outcome": "match:true",
-      "pattern": "^a$",
+      "args": [
+        "/a//b/",
+        false
+      ],
+      "case": "generated_path_11",
+      "kwargs": {},
+      "reason": "path separator normalization",
       "source": "fuzz"
     },
     {
-      "input": "",
-      "outcome": "match:false",
-      "pattern": "a",
+      "args": [
+        " a/b ",
+        false
+      ],
+      "case": "generated_path_12",
+      "kwargs": {},
+      "reason": "path surrounding whitespace",
       "source": "fuzz"
     },
     {
-      "input": "b",
-      "outcome": "match:false",
-      "pattern": "a",
+      "args": [
+        "a/./b",
+        false
+      ],
+      "case": "generated_path_14",
+      "kwargs": {},
+      "reason": "path generated edge value",
       "source": "fuzz"
     },
     {
-      "input": "bbb",
-      "outcome": "match:false",
-      "pattern": "a",
-      "source": "fuzz"
-    },
-    {
-      "input": ".",
-      "outcome": "match:false",
-      "pattern": "a",
-      "source": "fuzz"
-    },
-    {
-      "input": "1",
-      "outcome": "match:false",
-      "pattern": "a",
-      "source": "fuzz"
-    },
-    {
-      "input": "\n",
-      "outcome": "match:false",
-      "pattern": "a",
-      "source": "fuzz"
-    },
-    {
-      "input": "",
-      "outcome": "match:false",
-      "pattern": "b",
+      "args": [
+        ".",
+        true
+      ],
+      "case": "generated_pair_20",
+      "kwargs": {},
+      "reason": "paired boundary values from signature",
       "source": "fuzz"
     }
   ],
   "suggested_tests": [
     {
+      "args": [
+        "a/../b",
+        false
+      ],
       "candidate_outputs": {
-        "match:false": [
-          "python_re_fullmatch",
-          "lite_recursive_fullmatch",
-          "literal_fullmatch"
+        "error:ValueError": [
+          "ast_string_empty_boundary"
         ],
-        "match:true": [
-          "python_re_search"
+        "value:''": [
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ],
+        "value:'a/../b'": [
+          "preserve_empty_path_segments_candidate"
+        ],
+        "value:'b'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_trailing_separator_output",
+          "preserve_trailing_separator_output",
+          "posixpath_normpath_candidate"
         ]
       },
-      "input": "ba",
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "disagreement_trigger": "args=['a/../b', False], kwargs={} split candidates: ast_string_empty_boundary -> error:ValueError; ast_compare_boundary_flip,ast_bool_operator_flip -> value:''; preserve_empty_path_segments_candidate -> value:'a/../b'; target_implementation,none_is_invalid,none_as_empty_string,strip_string_inputs,casefold_string_inputs,ascii_fold_string_output,sort_collection_output,dedupe_sequence_output,round_float_output,drop_trailing_separator_output,preserve_trailing_separator_output,posixpath_normpath_candidate -> value:'b'",
+      "expected": "b",
+      "expected_error": null,
+      "expected_repr": "'b'",
+      "finding_type": "likely ambiguity",
       "kind": "regression",
-      "pattern": "a",
-      "reason": "At least one candidate disagrees with a seeded expected result.",
-      "suggested_expected": false
+      "kwargs": {},
+      "likely_failure_modes": [
+        "underspecified edge-case semantics"
+      ],
+      "minimal_reproduction": "from string_utils import normalize_path\n\nresult = normalize_path(*['a/../b', False], **{})\nassert repr(result) == \"'b'\"",
+      "reason": "path generated edge value",
+      "source": "fuzz",
+      "test_name": "test_speccheck_generated_path_15_8",
+      "title": "Add regression for normalize_path dot segment semantics",
+      "why_it_matters": "dot segment semantics produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
     },
     {
+      "args": [
+        "\u00fcmlaut/\u00df",
+        false
+      ],
       "candidate_outputs": {
-        "match:false": [
-          "literal_fullmatch"
+        "error:ValueError": [
+          "ast_string_empty_boundary"
         ],
-        "match:true": [
-          "python_re_fullmatch",
-          "lite_recursive_fullmatch",
-          "python_re_search"
+        "value:''": [
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ],
+        "value:'umlaut/'": [
+          "ascii_fold_string_output"
+        ],
+        "value:'\u00fcmlaut/ss'": [
+          "casefold_string_inputs"
+        ],
+        "value:'\u00fcmlaut/\u00df'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_trailing_separator_output",
+          "preserve_trailing_separator_output",
+          "posixpath_normpath_candidate",
+          "preserve_empty_path_segments_candidate"
         ]
       },
-      "input": "",
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "disagreement_trigger": "args=['\u00fcmlaut/\u00df', False], kwargs={} split candidates: ast_string_empty_boundary -> error:ValueError; ast_compare_boundary_flip,ast_bool_operator_flip -> value:''; ascii_fold_string_output -> value:'umlaut/'; casefold_string_inputs -> value:'\u00fcmlaut/ss'; target_implementation,none_is_invalid,none_as_empty_string,strip_string_inputs,sort_collection_output,dedupe_sequence_output,round_float_output,drop_trailing_separator_output,preserve_trailing_separator_output,posixpath_normpath_candidate,preserve_empty_path_segments_candidate -> value:'\u00fcmlaut/\u00df'",
+      "expected": "\u00fcmlaut/\u00df",
+      "expected_error": null,
+      "expected_repr": "'\u00fcmlaut/\u00df'",
+      "finding_type": "likely ambiguity",
       "kind": "regression",
-      "pattern": "a*",
-      "reason": "At least one candidate disagrees with a seeded expected result.",
-      "suggested_expected": true
+      "kwargs": {},
+      "likely_failure_modes": [
+        "ASCII-only assumptions"
+      ],
+      "minimal_reproduction": "from string_utils import normalize_path\n\nresult = normalize_path(*['\u00fcmlaut/\u00df', False], **{})\nassert repr(result) == \"'\u00fcmlaut/\u00df'\"",
+      "reason": "path Unicode handling",
+      "source": "fuzz",
+      "test_name": "test_speccheck_generated_path_16_9",
+      "title": "Add regression for normalize_path Unicode handling",
+      "why_it_matters": "Unicode handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
     },
     {
+      "args": [
+        null,
+        false
+      ],
       "candidate_outputs": {
-        "match:false": [
-          "literal_fullmatch"
+        "error:AttributeError": [
+          "ast_compare_boundary_flip"
         ],
-        "match:true": [
-          "python_re_fullmatch",
-          "lite_recursive_fullmatch",
-          "python_re_search"
+        "error:TypeError": [
+          "none_is_invalid",
+          "posixpath_normpath_candidate"
+        ],
+        "value:''": [
+          "target_implementation",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_trailing_separator_output",
+          "preserve_trailing_separator_output",
+          "preserve_empty_path_segments_candidate",
+          "ast_bool_operator_flip"
+        ],
+        "value:None": [
+          "ast_string_empty_boundary"
         ]
       },
-      "input": "aaa",
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "disagreement_trigger": "args=[None, False], kwargs={} split candidates: ast_compare_boundary_flip -> error:AttributeError; none_is_invalid,posixpath_normpath_candidate -> error:TypeError; target_implementation,none_as_empty_string,strip_string_inputs,casefold_string_inputs,ascii_fold_string_output,sort_collection_output,dedupe_sequence_output,round_float_output,drop_trailing_separator_output,preserve_trailing_separator_output,preserve_empty_path_segments_candidate,ast_bool_operator_flip -> value:''; ast_string_empty_boundary -> value:None",
+      "expected": "",
+      "expected_error": null,
+      "expected_repr": "''",
+      "finding_type": "likely ambiguity",
       "kind": "regression",
-      "pattern": "a+",
-      "reason": "At least one candidate disagrees with a seeded expected result.",
-      "suggested_expected": true
-    },
-    {
-      "candidate_outputs": {
-        "error:PatternError:nothing to repeat at position 0": [
-          "python_re_fullmatch",
-          "python_re_search"
-        ],
-        "match:false": [
-          "lite_recursive_fullmatch",
-          "literal_fullmatch"
-        ]
-      },
-      "input": "",
-      "kind": "regression",
-      "pattern": "?",
-      "reason": "Candidates disagree despite this behavior being mentioned in the spec.",
-      "suggested_expected": null
-    },
-    {
-      "candidate_outputs": {
-        "match:false": [
-          "python_re_fullmatch",
-          "lite_recursive_fullmatch",
-          "literal_fullmatch"
-        ],
-        "match:true": [
-          "python_re_search"
-        ]
-      },
-      "input": "a",
-      "kind": "regression",
-      "pattern": "",
-      "reason": "Candidate disagreement touches underspecified behavior: empty pattern",
-      "suggested_expected": false
-    },
-    {
-      "candidate_outputs": {
-        "match:false": [
-          "python_re_fullmatch",
-          "lite_recursive_fullmatch",
-          "literal_fullmatch"
-        ],
-        "match:true": [
-          "python_re_search"
-        ]
-      },
-      "input": "1",
-      "kind": "regression",
-      "pattern": "",
-      "reason": "Candidate disagreement touches underspecified behavior: empty pattern",
-      "suggested_expected": false
-    },
-    {
-      "candidate_outputs": {
-        "match:false": [
-          "python_re_fullmatch",
-          "lite_recursive_fullmatch",
-          "literal_fullmatch"
-        ],
-        "match:true": [
-          "python_re_search"
-        ]
-      },
-      "input": "b",
-      "kind": "regression",
-      "pattern": "",
-      "reason": "Candidate disagreement touches underspecified behavior: empty pattern",
-      "suggested_expected": false
-    },
-    {
-      "candidate_outputs": {
-        "match:false": [
-          "python_re_fullmatch",
-          "lite_recursive_fullmatch",
-          "literal_fullmatch"
-        ],
-        "match:true": [
-          "python_re_search"
-        ]
-      },
-      "input": ".",
-      "kind": "regression",
-      "pattern": "",
-      "reason": "Candidate disagreement touches underspecified behavior: empty pattern",
-      "suggested_expected": false
-    },
-    {
-      "candidate_outputs": {
-        "match:false": [
-          "python_re_fullmatch",
-          "lite_recursive_fullmatch",
-          "literal_fullmatch"
-        ],
-        "match:true": [
-          "python_re_search"
-        ]
-      },
-      "input": "c",
-      "kind": "regression",
-      "pattern": "",
-      "reason": "Candidate disagreement touches underspecified behavior: empty pattern",
-      "suggested_expected": false
-    },
-    {
-      "candidate_outputs": {
-        "match:false": [
-          "python_re_fullmatch",
-          "lite_recursive_fullmatch",
-          "literal_fullmatch"
-        ],
-        "match:true": [
-          "python_re_search"
-        ]
-      },
-      "input": "\n",
-      "kind": "regression",
-      "pattern": "",
-      "reason": "Candidate disagreement touches underspecified behavior: empty pattern",
-      "suggested_expected": false
-    },
-    {
-      "feature": "empty pattern",
-      "kind": "spec-clarification",
-      "suggestion": "State expected behavior for empty pattern."
+      "kwargs": {},
+      "likely_failure_modes": [
+        "silent None coercion vs explicit rejection",
+        "exception type drift"
+      ],
+      "minimal_reproduction": "from string_utils import normalize_path\n\nresult = normalize_path(*[None, False], **{})\nassert repr(result) == \"''\"",
+      "reason": "path None/null handling",
+      "source": "fuzz",
+      "test_name": "test_speccheck_generated_path_17_10",
+      "title": "Add regression for normalize_path None/null handling",
+      "why_it_matters": "None/null handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
     }
   ],
+  "target": {
+    "docstring": "Normalize a user-provided slash path for internal routing keys.",
+    "name": "normalize_path",
+    "path": "/Users/colinaulds/Desktop/projects/ensemble-speccheck/examples/realworld/string_utils.py",
+    "ref": "examples/realworld/string_utils.py::normalize_path",
+    "signature": "normalize_path(path: 'str | None', keep_trailing: 'bool' = False) -> 'str'"
+  },
+  "tests_path": "examples/realworld/string_utils_tests.json",
   "tool": "ensemble-speccheck",
-  "underspecified_spec_terms": [
-    "empty pattern"
-  ]
+  "workflow": "python_function"
 }

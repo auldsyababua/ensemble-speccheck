@@ -1,0 +1,78 @@
+{
+  "mode": "spec_plus_implementation",
+  "target": {
+    "docstring": "Return whether a user may perform an action on a resource.",
+    "name": "can_access",
+    "path": "/Users/colinaulds/Desktop/projects/ensemble-speccheck/examples/realworld/permissions.py",
+    "ref": "examples/realworld/permissions.py::can_access",
+    "signature": "can_access(user: 'dict[str, object] | None', resource: 'dict[str, object]', action: 'str') -> 'bool'"
+  },
+  "tests": [
+    {
+      "args": [
+        {},
+        {},
+        ""
+      ],
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected": false,
+      "expected_error": null,
+      "expected_repr": "False",
+      "kwargs": {},
+      "name": "test_speccheck_generated_baseline_5",
+      "why": "empty value handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        {
+          "id": 1,
+          "role": "user"
+        },
+        {},
+        ""
+      ],
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected": false,
+      "expected_error": null,
+      "expected_repr": "False",
+      "kwargs": {},
+      "name": "test_speccheck_generated_user_6_6",
+      "why": "empty value handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        {
+          "id": 1,
+          "role": "admin"
+        },
+        {},
+        ""
+      ],
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected": true,
+      "expected_error": null,
+      "expected_repr": "True",
+      "kwargs": {},
+      "name": "test_speccheck_generated_user_7_7",
+      "why": "empty value handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        null,
+        {},
+        ""
+      ],
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected": false,
+      "expected_error": null,
+      "expected_repr": "False",
+      "kwargs": {},
+      "name": "test_speccheck_generated_user_10_10",
+      "why": "None/null handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    }
+  ]
+}

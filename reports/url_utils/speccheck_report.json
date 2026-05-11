@@ -1,0 +1,866 @@
+{
+  "ambiguity_analysis": [
+    {
+      "confidence_score": 0.7,
+      "disagreement_count": 4,
+      "example": "args=['HTTP://Example.COM:80/A'], kwargs={}",
+      "feature": "repeated or platform separators",
+      "message": "Behavior around repeated slashes or platform separators appears underspecified."
+    },
+    {
+      "confidence_score": 0.5,
+      "disagreement_count": 4,
+      "example": "args=['example.com/a'], kwargs={}",
+      "feature": "baseline behavior",
+      "message": "Behavior around baseline behavior appears underspecified."
+    },
+    {
+      "confidence_score": 0.4,
+      "disagreement_count": 2,
+      "example": "args=['/'], kwargs={}",
+      "feature": "trailing separator semantics",
+      "message": "Behavior around trailing separator semantics appears underspecified."
+    },
+    {
+      "confidence_score": 0.4,
+      "disagreement_count": 2,
+      "example": "args=['a/./b'], kwargs={}",
+      "feature": "dot segment semantics",
+      "message": "Behavior around dot segment semantics appears underspecified."
+    },
+    {
+      "confidence_score": 0.7,
+      "disagreement_count": 1,
+      "example": "args=['HTTP://Example.COM:80/A'], kwargs={}",
+      "feature": "URL parsing semantics",
+      "message": "URL normalization choices such as scheme, host casing, and missing schemes need clarification."
+    },
+    {
+      "confidence_score": 0.6,
+      "disagreement_count": 1,
+      "example": "args=['\u00fcmlaut/\u00df'], kwargs={}",
+      "feature": "Unicode handling",
+      "message": "Behavior around Unicode handling appears underspecified."
+    },
+    {
+      "confidence_score": 0.6,
+      "disagreement_count": 1,
+      "example": "args=[None], kwargs={}",
+      "feature": "None/null handling",
+      "message": "None/null handling is not pinned down by tests or spec text."
+    },
+    {
+      "confidence_score": 0.6,
+      "disagreement_count": 1,
+      "example": "args=[None], kwargs={}",
+      "feature": "exception behavior",
+      "message": "Behavior around exception behavior appears underspecified."
+    },
+    {
+      "confidence_score": 0.5,
+      "disagreement_count": 1,
+      "example": "args=[''], kwargs={}",
+      "feature": "empty value handling",
+      "message": "Behavior around empty value handling appears underspecified."
+    }
+  ],
+  "candidate_failure_summary": [
+    {
+      "candidate": "ast_compare_boundary_flip",
+      "description": "AST-level mutation of parse_url: ast compare boundary flip.",
+      "error_count": 14,
+      "expected_mismatch_count": 3,
+      "implementation_class": "boundary_condition_change",
+      "minority_output_count": 14
+    },
+    {
+      "candidate": "ast_bool_operator_flip",
+      "description": "AST-level mutation of parse_url: ast bool operator flip.",
+      "error_count": 3,
+      "expected_mismatch_count": 2,
+      "implementation_class": "boolean_logic_change",
+      "minority_output_count": 12
+    },
+    {
+      "candidate": "ast_string_empty_boundary",
+      "description": "AST-level mutation of parse_url: ast string empty boundary.",
+      "error_count": 4,
+      "expected_mismatch_count": 1,
+      "implementation_class": "edge_case_handling_change",
+      "minority_output_count": 5
+    },
+    {
+      "candidate": "casefold_string_inputs",
+      "description": "Case-folds string inputs before calling the target.",
+      "error_count": 1,
+      "expected_mismatch_count": 1,
+      "implementation_class": "unicode_case_change",
+      "minority_output_count": 2
+    },
+    {
+      "candidate": "ascii_fold_string_output",
+      "description": "Normalizes Unicode output to ASCII-compatible text.",
+      "error_count": 1,
+      "expected_mismatch_count": 0,
+      "implementation_class": "unicode_normalization_change",
+      "minority_output_count": 1
+    },
+    {
+      "candidate": "none_as_empty_string",
+      "description": "Treats None inputs as empty strings before calling the target.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "none_handling_change",
+      "minority_output_count": 1
+    },
+    {
+      "candidate": "target_implementation",
+      "description": "The imported target function.",
+      "error_count": 1,
+      "expected_mismatch_count": 0,
+      "implementation_class": "real_implementation",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "none_is_invalid",
+      "description": "Raises TypeError when any input contains None.",
+      "error_count": 1,
+      "expected_mismatch_count": 0,
+      "implementation_class": "none_handling_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "strip_string_inputs",
+      "description": "Strips leading and trailing whitespace from all string inputs.",
+      "error_count": 1,
+      "expected_mismatch_count": 0,
+      "implementation_class": "whitespace_normalization_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "sort_collection_output",
+      "description": "Sorts list-like and mapping-like output recursively.",
+      "error_count": 1,
+      "expected_mismatch_count": 0,
+      "implementation_class": "ordering_instability_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "dedupe_sequence_output",
+      "description": "Removes repeated values from list-like output recursively.",
+      "error_count": 1,
+      "expected_mismatch_count": 0,
+      "implementation_class": "deduplication_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "round_float_output",
+      "description": "Rounds floating-point output recursively to two decimal places.",
+      "error_count": 1,
+      "expected_mismatch_count": 0,
+      "implementation_class": "float_precision_change",
+      "minority_output_count": 0
+    }
+  ],
+  "confidence_summary": {
+    "candidate_count": 12,
+    "candidate_expected_mismatch_count": 3,
+    "case_count": 15,
+    "confidence": "exploratory",
+    "disagreement_count": 14,
+    "expected_violation_count": 0,
+    "finding_counts": {
+      "likely ambiguity": 2,
+      "weak disagreement": 12
+    },
+    "high_confidence_count": 0,
+    "stable_case_count": 1
+  },
+  "minimal_counterexamples": [
+    {
+      "case": {
+        "args": [
+          "HTTP://Example.COM:80/A"
+        ],
+        "kwargs": {},
+        "name": "lowercases_host",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.7,
+      "expected_mismatches": [
+        "casefold_string_inputs",
+        "ast_compare_boundary_flip",
+        "ast_bool_operator_flip"
+      ],
+      "features": [
+        "repeated or platform separators",
+        "URL parsing semantics"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:TypeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'host': '', 'path': '/', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "ast_bool_operator_flip"
+        ],
+        "value:{'host': 'example.com', 'path': '/A', 'port': 80, 'query': '', 'scheme': 'http'}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_string_empty_boundary"
+        ],
+        "value:{'host': 'example.com', 'path': '/a', 'port': 80, 'query': '', 'scheme': 'http'}": [
+          "casefold_string_inputs"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "\u00fcmlaut/\u00df"
+        ],
+        "kwargs": {},
+        "name": "generated_url_14",
+        "reason": "url Unicode handling",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "Unicode handling"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "error:TypeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'host': '', 'path': '/', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "ast_bool_operator_flip"
+        ],
+        "value:{'host': 'umlaut', 'path': '/', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "ascii_fold_string_output"
+        ],
+        "value:{'host': '\u00fcmlaut', 'path': '/ss', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "casefold_string_inputs"
+        ],
+        "value:{'host': '\u00fcmlaut', 'path': '/\u00df', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_string_empty_boundary"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          null
+        ],
+        "kwargs": {},
+        "name": "generated_url_15",
+        "reason": "url None/null handling",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "None/null handling",
+        "exception behavior"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "error:AttributeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "error:TypeError": [
+          "target_implementation",
+          "none_is_invalid",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip",
+          "ast_string_empty_boundary"
+        ],
+        "value:{'host': '', 'path': '', 'port': None, 'query': '', 'scheme': ''}": [
+          "none_as_empty_string"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "example.com/a"
+        ],
+        "kwargs": {},
+        "name": "defaults_missing_scheme",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.5,
+      "expected_mismatches": [
+        "ast_compare_boundary_flip",
+        "ast_bool_operator_flip"
+      ],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:TypeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'host': '', 'path': '/', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "ast_bool_operator_flip"
+        ],
+        "value:{'host': 'example.com', 'path': '/a', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_string_empty_boundary"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          ""
+        ],
+        "kwargs": {},
+        "name": "empty_url",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.5,
+      "expected_mismatches": [
+        "ast_compare_boundary_flip",
+        "ast_string_empty_boundary"
+      ],
+      "features": [
+        "empty value handling"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:AttributeError": [
+          "ast_string_empty_boundary"
+        ],
+        "error:TypeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'host': '', 'path': '', 'port': None, 'query': '', 'scheme': ''}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "/"
+        ],
+        "kwargs": {},
+        "name": "generated_url_4",
+        "reason": "url generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "trailing separator semantics"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:AttributeError": [
+          "ast_bool_operator_flip",
+          "ast_string_empty_boundary"
+        ],
+        "error:TypeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'host': '', 'path': '/', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "."
+        ],
+        "kwargs": {},
+        "name": "generated_url_5",
+        "reason": "url generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:TypeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'host': '', 'path': '', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "ast_bool_operator_flip"
+        ],
+        "value:{'host': '.', 'path': '', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "ast_string_empty_boundary"
+        ],
+        "value:{'host': '.', 'path': '/', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "./a"
+        ],
+        "kwargs": {},
+        "name": "generated_url_6",
+        "reason": "url generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:TypeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'host': '', 'path': '/', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "ast_bool_operator_flip"
+        ],
+        "value:{'host': '.', 'path': '/a', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_string_empty_boundary"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "a/b"
+        ],
+        "kwargs": {},
+        "name": "generated_url_7",
+        "reason": "url generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:TypeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'host': '', 'path': '/', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "ast_bool_operator_flip"
+        ],
+        "value:{'host': 'a', 'path': '/b', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_string_empty_boundary"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "a//b"
+        ],
+        "kwargs": {},
+        "name": "generated_url_8",
+        "reason": "url separator normalization",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "repeated or platform separators"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:TypeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'host': '', 'path': '/', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "ast_bool_operator_flip"
+        ],
+        "value:{'host': 'a', 'path': '//b', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_string_empty_boundary"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "/a//b/"
+        ],
+        "kwargs": {},
+        "name": "generated_url_9",
+        "reason": "url separator normalization",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "repeated or platform separators",
+        "trailing separator semantics"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:AttributeError": [
+          "ast_bool_operator_flip",
+          "ast_string_empty_boundary"
+        ],
+        "error:TypeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'host': '', 'path': '/a//b/', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "a\\b"
+        ],
+        "kwargs": {},
+        "name": "generated_url_11",
+        "reason": "url separator normalization",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "repeated or platform separators"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:TypeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'host': '', 'path': '', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "ast_bool_operator_flip"
+        ],
+        "value:{'host': 'a\\\\b', 'path': '', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "ast_string_empty_boundary"
+        ],
+        "value:{'host': 'a\\\\b', 'path': '/', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "a/./b"
+        ],
+        "kwargs": {},
+        "name": "generated_url_12",
+        "reason": "url generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "dot segment semantics"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:TypeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'host': '', 'path': '/', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "ast_bool_operator_flip"
+        ],
+        "value:{'host': 'a', 'path': '/./b', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_string_empty_boundary"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "a/../b"
+        ],
+        "kwargs": {},
+        "name": "generated_url_13",
+        "reason": "url generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "dot segment semantics"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:TypeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'host': '', 'path': '/', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "ast_bool_operator_flip"
+        ],
+        "value:{'host': 'a', 'path': '/../b', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_string_empty_boundary"
+        ]
+      }
+    }
+  ],
+  "mode": "spec_plus_implementation",
+  "seed": 7,
+  "spec": {
+    "declared_terms": [
+      "empty input"
+    ],
+    "domain": "generic",
+    "path": "examples/realworld/url_utils_spec.md",
+    "title": "URL Parsing"
+  },
+  "stable_behaviors": [
+    {
+      "args": [
+        " a/b "
+      ],
+      "case": "generated_url_10",
+      "kwargs": {},
+      "reason": "url surrounding whitespace",
+      "source": "fuzz"
+    }
+  ],
+  "suggested_tests": [
+    {
+      "args": [
+        "\u00fcmlaut/\u00df"
+      ],
+      "candidate_outputs": {
+        "error:TypeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'host': '', 'path': '/', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "ast_bool_operator_flip"
+        ],
+        "value:{'host': 'umlaut', 'path': '/', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "ascii_fold_string_output"
+        ],
+        "value:{'host': '\u00fcmlaut', 'path': '/ss', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "casefold_string_inputs"
+        ],
+        "value:{'host': '\u00fcmlaut', 'path': '/\u00df', 'port': None, 'query': '', 'scheme': 'https'}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_string_empty_boundary"
+        ]
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "disagreement_trigger": "args=['\u00fcmlaut/\u00df'], kwargs={} split candidates: ast_compare_boundary_flip -> error:TypeError; ast_bool_operator_flip -> value:{'host': '', 'path': '/', 'port': None, 'query': '', 'scheme': 'https'}; ascii_fold_string_output -> value:{'host': 'umlaut', 'path': '/', 'port': None, 'query': '', 'scheme': 'https'}; casefold_string_inputs -> value:{'host': '\u00fcmlaut', 'path': '/ss', 'port': None, 'query': '', 'scheme': 'https'}; target_implementation,none_is_invalid,none_as_empty_string,strip_string_inputs,sort_collection_output,dedupe_sequence_output,round_float_output,ast_string_empty_boundary -> value:{'host': '\u00fcmlaut', 'path': '/\u00df', 'port': None, 'query': '', 'scheme': 'https'}",
+      "expected": {
+        "host": "\u00fcmlaut",
+        "path": "/\u00df",
+        "port": null,
+        "query": "",
+        "scheme": "https"
+      },
+      "expected_error": null,
+      "expected_repr": "{'host': '\u00fcmlaut', 'path': '/\u00df', 'port': None, 'query': '', 'scheme': 'https'}",
+      "finding_type": "likely ambiguity",
+      "kind": "regression",
+      "kwargs": {},
+      "likely_failure_modes": [
+        "ASCII-only assumptions"
+      ],
+      "minimal_reproduction": "from url_utils import parse_url\n\nresult = parse_url(*['\u00fcmlaut/\u00df'], **{})\nassert repr(result) == \"{'host': '\u00fcmlaut', 'path': '/\u00df', 'port': None, 'query': '', 'scheme': 'https'}\"",
+      "reason": "url Unicode handling",
+      "source": "fuzz",
+      "test_name": "test_speccheck_generated_url_14_2",
+      "title": "Add regression for parse_url Unicode handling",
+      "why_it_matters": "Unicode handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        null
+      ],
+      "candidate_outputs": {
+        "error:AttributeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "error:TypeError": [
+          "target_implementation",
+          "none_is_invalid",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip",
+          "ast_string_empty_boundary"
+        ],
+        "value:{'host': '', 'path': '', 'port': None, 'query': '', 'scheme': ''}": [
+          "none_as_empty_string"
+        ]
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "disagreement_trigger": "args=[None], kwargs={} split candidates: ast_compare_boundary_flip -> error:AttributeError; target_implementation,none_is_invalid,strip_string_inputs,casefold_string_inputs,ascii_fold_string_output,sort_collection_output,dedupe_sequence_output,round_float_output,ast_bool_operator_flip,ast_string_empty_boundary -> error:TypeError; none_as_empty_string -> value:{'host': '', 'path': '', 'port': None, 'query': '', 'scheme': ''}",
+      "expected": null,
+      "expected_error": "TypeError",
+      "expected_repr": "None",
+      "finding_type": "likely ambiguity",
+      "kind": "regression",
+      "kwargs": {},
+      "likely_failure_modes": [
+        "silent None coercion vs explicit rejection",
+        "exception type drift"
+      ],
+      "minimal_reproduction": "from url_utils import parse_url\n\nresult = parse_url(*[None], **{})\nassert repr(result) == '# raises TypeError'",
+      "reason": "url None/null handling",
+      "source": "fuzz",
+      "test_name": "test_speccheck_generated_url_15_3",
+      "title": "Add regression for parse_url None/null handling",
+      "why_it_matters": "None/null handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    }
+  ],
+  "target": {
+    "docstring": "Parse a URL-ish string into normalized pieces used by link validation.",
+    "name": "parse_url",
+    "path": "/Users/colinaulds/Desktop/projects/ensemble-speccheck/examples/realworld/url_utils.py",
+    "ref": "examples/realworld/url_utils.py::parse_url",
+    "signature": "parse_url(url: 'str') -> 'dict[str, object]'"
+  },
+  "tests_path": "examples/realworld/url_utils_tests.json",
+  "tool": "ensemble-speccheck",
+  "workflow": "python_function"
+}
