@@ -1,0 +1,17 @@
+[
+  {
+    "name": "accepts_minimal_config",
+    "args": [{"host": " api.local "}],
+    "expected": {"ok": true, "errors": [], "normalized": {"host": "api.local", "port": 80, "debug": false, "timeout": 30.0}}
+  },
+  {
+    "name": "coerces_string_port",
+    "args": [{"host": "api.local", "port": "8080"}],
+    "expected": {"ok": true, "errors": [], "normalized": {"host": "api.local", "port": 8080, "debug": false, "timeout": 30.0}}
+  },
+  {
+    "name": "rejects_port_zero",
+    "args": [{"host": "api.local", "port": 0}],
+    "expected": {"ok": false, "errors": ["port must be 1..65535"], "normalized": {"host": "api.local", "debug": false, "timeout": 30.0}}
+  }
+]

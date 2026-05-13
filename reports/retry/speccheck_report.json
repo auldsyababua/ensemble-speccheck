@@ -1,0 +1,1281 @@
+{
+  "ambiguity_analysis": [
+    {
+      "confidence_score": 0.7,
+      "disagreement_count": 14,
+      "example": "args=[5, 1.0, 3.0, 2.0], kwargs={}",
+      "feature": "numeric boundary condition",
+      "message": "Boundary conditions around zero, one, or negative values need direct tests."
+    },
+    {
+      "confidence_score": 0.7,
+      "disagreement_count": 4,
+      "example": "args=[5, 1.0, 3.0, 2.0], kwargs={}",
+      "feature": "deduplication behavior",
+      "message": "Ordering and duplicate preservation differ across plausible outputs."
+    },
+    {
+      "confidence_score": 0.6,
+      "disagreement_count": 4,
+      "example": "args=[2, 1.2345, 2.0, 5.0], kwargs={}",
+      "feature": "baseline behavior",
+      "message": "Behavior around baseline behavior appears underspecified."
+    },
+    {
+      "confidence_score": 0.5,
+      "disagreement_count": 4,
+      "example": "args=[3, 0], kwargs={}",
+      "feature": "exception behavior",
+      "message": "Behavior around exception behavior appears underspecified."
+    }
+  ],
+  "candidate_failure_summary": [
+    {
+      "candidate": "ast_numeric_minus_one",
+      "description": "AST-level mutation of compute_backoff_delays: ast numeric minus one.",
+      "error_count": 4,
+      "expected_mismatch_count": 4,
+      "implementation_class": "off_by_one_change",
+      "minority_output_count": 18
+    },
+    {
+      "candidate": "ast_numeric_plus_one",
+      "description": "AST-level mutation of compute_backoff_delays: ast numeric plus one.",
+      "error_count": 5,
+      "expected_mismatch_count": 2,
+      "implementation_class": "off_by_one_change",
+      "minority_output_count": 11
+    },
+    {
+      "candidate": "ast_compare_boundary_flip",
+      "description": "AST-level mutation of compute_backoff_delays: ast compare boundary flip.",
+      "error_count": 8,
+      "expected_mismatch_count": 1,
+      "implementation_class": "boundary_condition_change",
+      "minority_output_count": 6
+    },
+    {
+      "candidate": "ast_bool_operator_flip",
+      "description": "AST-level mutation of compute_backoff_delays: ast bool operator flip.",
+      "error_count": 0,
+      "expected_mismatch_count": 1,
+      "implementation_class": "boolean_logic_change",
+      "minority_output_count": 4
+    },
+    {
+      "candidate": "dedupe_sequence_output",
+      "description": "Removes repeated values from list-like output recursively.",
+      "error_count": 4,
+      "expected_mismatch_count": 1,
+      "implementation_class": "deduplication_change",
+      "minority_output_count": 2
+    },
+    {
+      "candidate": "round_float_output",
+      "description": "Rounds floating-point output recursively to two decimal places.",
+      "error_count": 4,
+      "expected_mismatch_count": 0,
+      "implementation_class": "float_precision_change",
+      "minority_output_count": 1
+    },
+    {
+      "candidate": "target_implementation",
+      "description": "The imported target function.",
+      "error_count": 4,
+      "expected_mismatch_count": 0,
+      "implementation_class": "real_implementation",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "none_is_invalid",
+      "description": "Raises TypeError when any input contains None.",
+      "error_count": 4,
+      "expected_mismatch_count": 0,
+      "implementation_class": "none_handling_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "none_as_empty_string",
+      "description": "Treats None inputs as empty strings before calling the target.",
+      "error_count": 4,
+      "expected_mismatch_count": 0,
+      "implementation_class": "none_handling_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "strip_string_inputs",
+      "description": "Strips leading and trailing whitespace from all string inputs.",
+      "error_count": 4,
+      "expected_mismatch_count": 0,
+      "implementation_class": "whitespace_normalization_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "casefold_string_inputs",
+      "description": "Case-folds string inputs before calling the target.",
+      "error_count": 4,
+      "expected_mismatch_count": 0,
+      "implementation_class": "unicode_case_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "ascii_fold_string_output",
+      "description": "Normalizes Unicode output to ASCII-compatible text.",
+      "error_count": 4,
+      "expected_mismatch_count": 0,
+      "implementation_class": "unicode_normalization_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "sort_collection_output",
+      "description": "Sorts list-like and mapping-like output recursively.",
+      "error_count": 4,
+      "expected_mismatch_count": 0,
+      "implementation_class": "ordering_instability_change",
+      "minority_output_count": 0
+    }
+  ],
+  "confidence_summary": {
+    "candidate_count": 13,
+    "candidate_expected_mismatch_count": 4,
+    "case_count": 75,
+    "confidence": "exploratory",
+    "disagreement_count": 20,
+    "expected_violation_count": 0,
+    "finding_counts": {
+      "likely ambiguity": 2,
+      "weak disagreement": 18
+    },
+    "high_confidence_count": 0,
+    "stable_case_count": 55
+  },
+  "minimal_counterexamples": [
+    {
+      "case": {
+        "args": [
+          5,
+          1.0,
+          3.0,
+          2.0
+        ],
+        "kwargs": {},
+        "name": "cap_is_applied",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.7,
+      "expected_mismatches": [
+        "dedupe_sequence_output",
+        "ast_numeric_plus_one",
+        "ast_numeric_minus_one"
+      ],
+      "features": [
+        "numeric boundary condition",
+        "deduplication behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:ValueError": [
+          "ast_numeric_plus_one"
+        ],
+        "value:[1.0, 2.0, 2.0, 2.0, 2.0]": [
+          "ast_numeric_minus_one"
+        ],
+        "value:[1.0, 2.0, 2.0, 2.0]": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "round_float_output",
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ],
+        "value:[1.0, 2.0]": [
+          "dedupe_sequence_output"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          10,
+          0.1,
+          2.0,
+          5.0
+        ],
+        "kwargs": {},
+        "name": "generated_max_attempts_10",
+        "reason": "max_attempts generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "deduplication behavior"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "error:ValueError": [
+          "ast_numeric_plus_one"
+        ],
+        "value:[0.1, 0.2, 0.4, 0.8, 1.6, 3.2, 5.0, 5.0, 5.0, 5.0]": [
+          "ast_numeric_minus_one"
+        ],
+        "value:[0.1, 0.2, 0.4, 0.8, 1.6, 3.2, 5.0, 5.0, 5.0]": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "round_float_output",
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ],
+        "value:[0.1, 0.2, 0.4, 0.8, 1.6, 3.2, 5.0]": [
+          "dedupe_sequence_output"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          2,
+          1.2345,
+          2.0,
+          5.0
+        ],
+        "kwargs": {},
+        "name": "generated_pair_39",
+        "reason": "paired boundary values from signature",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "value:[1.2345, 2.469]": [
+          "ast_numeric_minus_one"
+        ],
+        "value:[1.2345]": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ],
+        "value:[1.23]": [
+          "round_float_output"
+        ],
+        "value:[]": [
+          "ast_numeric_plus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          3
+        ],
+        "kwargs": {},
+        "name": "three_attempts_have_two_delays",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.5,
+      "expected_mismatches": [
+        "ast_numeric_plus_one",
+        "ast_numeric_minus_one"
+      ],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:ValueError": [
+          "ast_numeric_plus_one"
+        ],
+        "value:[0.1, 0.2, 0.4]": [
+          "ast_numeric_minus_one"
+        ],
+        "value:[0.1, 0.2]": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          1
+        ],
+        "kwargs": {},
+        "name": "one_attempt_has_no_delays",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.5,
+      "expected_mismatches": [
+        "ast_numeric_minus_one"
+      ],
+      "features": [
+        "numeric boundary condition"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "value:[0.1]": [
+          "ast_numeric_minus_one"
+        ],
+        "value:[]": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip",
+          "ast_numeric_plus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          3,
+          0
+        ],
+        "kwargs": {},
+        "name": "invalid_base_delay",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.5,
+      "expected_mismatches": [
+        "ast_compare_boundary_flip",
+        "ast_bool_operator_flip",
+        "ast_numeric_minus_one"
+      ],
+      "features": [
+        "numeric boundary condition",
+        "deduplication behavior",
+        "exception behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:ValueError": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_numeric_plus_one"
+        ],
+        "value:[0, 0.0, 0.0]": [
+          "ast_numeric_minus_one"
+        ],
+        "value:[0, 0.0]": [
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          1,
+          0.1,
+          2.0,
+          5.0
+        ],
+        "kwargs": {},
+        "name": "generated_max_attempts_6",
+        "reason": "max_attempts boundary value",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "numeric boundary condition"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "value:[0.1]": [
+          "ast_numeric_minus_one"
+        ],
+        "value:[]": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip",
+          "ast_numeric_plus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          2,
+          0.1,
+          2.0,
+          5.0
+        ],
+        "kwargs": {},
+        "name": "generated_max_attempts_8",
+        "reason": "max_attempts generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "value:[0.1, 0.2]": [
+          "ast_numeric_minus_one"
+        ],
+        "value:[0.1]": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ],
+        "value:[]": [
+          "ast_numeric_plus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          3,
+          0.1,
+          2.0,
+          5.0
+        ],
+        "kwargs": {},
+        "name": "generated_max_attempts_9",
+        "reason": "max_attempts generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:ValueError": [
+          "ast_numeric_plus_one"
+        ],
+        "value:[0.1, 0.2, 0.4]": [
+          "ast_numeric_minus_one"
+        ],
+        "value:[0.1, 0.2]": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          1,
+          1.0,
+          2.0,
+          5.0
+        ],
+        "kwargs": {},
+        "name": "generated_pair_31",
+        "reason": "paired boundary values from signature",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "numeric boundary condition"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "value:[1.0]": [
+          "ast_numeric_minus_one"
+        ],
+        "value:[]": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip",
+          "ast_numeric_plus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          1,
+          -1.0,
+          2.0,
+          5.0
+        ],
+        "kwargs": {},
+        "name": "generated_pair_32",
+        "reason": "paired boundary values from signature",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "numeric boundary condition"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:ValueError": [
+          "ast_compare_boundary_flip",
+          "ast_numeric_minus_one"
+        ],
+        "value:[]": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip",
+          "ast_numeric_plus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          1,
+          1.2345,
+          2.0,
+          5.0
+        ],
+        "kwargs": {},
+        "name": "generated_pair_33",
+        "reason": "paired boundary values from signature",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "numeric boundary condition"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "value:[1.2345]": [
+          "ast_numeric_minus_one"
+        ],
+        "value:[]": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip",
+          "ast_numeric_plus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          2,
+          1.0,
+          2.0,
+          5.0
+        ],
+        "kwargs": {},
+        "name": "generated_pair_37",
+        "reason": "paired boundary values from signature",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "numeric boundary condition"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "value:[1.0, 2.0]": [
+          "ast_numeric_minus_one"
+        ],
+        "value:[1.0]": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ],
+        "value:[]": [
+          "ast_numeric_plus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          2,
+          -1.0,
+          2.0,
+          5.0
+        ],
+        "kwargs": {},
+        "name": "generated_pair_38",
+        "reason": "paired boundary values from signature",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "numeric boundary condition",
+        "exception behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:ValueError": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip",
+          "ast_numeric_minus_one"
+        ],
+        "value:[-1.0]": [
+          "ast_bool_operator_flip"
+        ],
+        "value:[]": [
+          "ast_numeric_plus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          1,
+          0.1,
+          0.1,
+          5.0
+        ],
+        "kwargs": {},
+        "name": "generated_pair_58",
+        "reason": "paired boundary values from signature",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "numeric boundary condition"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:ValueError": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:[0.1]": [
+          "ast_numeric_minus_one"
+        ],
+        "value:[]": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip",
+          "ast_numeric_plus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          1,
+          0.1,
+          1.0,
+          5.0
+        ],
+        "kwargs": {},
+        "name": "generated_pair_59",
+        "reason": "paired boundary values from signature",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "numeric boundary condition"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:ValueError": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:[0.1]": [
+          "ast_numeric_minus_one"
+        ],
+        "value:[]": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip",
+          "ast_numeric_plus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          1,
+          0.1,
+          -1.0,
+          5.0
+        ],
+        "kwargs": {},
+        "name": "generated_pair_60",
+        "reason": "paired boundary values from signature",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "numeric boundary condition"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:ValueError": [
+          "ast_compare_boundary_flip",
+          "ast_numeric_minus_one"
+        ],
+        "value:[]": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip",
+          "ast_numeric_plus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          2,
+          0.1,
+          0.1,
+          5.0
+        ],
+        "kwargs": {},
+        "name": "generated_pair_64",
+        "reason": "paired boundary values from signature",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "exception behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:ValueError": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip"
+        ],
+        "value:[0.1, 0.01]": [
+          "ast_numeric_minus_one"
+        ],
+        "value:[0.1]": [
+          "ast_bool_operator_flip"
+        ],
+        "value:[]": [
+          "ast_numeric_plus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          2,
+          0.1,
+          1.0,
+          5.0
+        ],
+        "kwargs": {},
+        "name": "generated_pair_65",
+        "reason": "paired boundary values from signature",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "numeric boundary condition",
+        "deduplication behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:ValueError": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:[0.1, 0.1]": [
+          "ast_numeric_minus_one"
+        ],
+        "value:[0.1]": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip"
+        ],
+        "value:[]": [
+          "ast_numeric_plus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          2,
+          0.1,
+          -1.0,
+          5.0
+        ],
+        "kwargs": {},
+        "name": "generated_pair_66",
+        "reason": "paired boundary values from signature",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "numeric boundary condition",
+        "exception behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:ValueError": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip",
+          "ast_numeric_minus_one"
+        ],
+        "value:[0.1]": [
+          "ast_bool_operator_flip"
+        ],
+        "value:[]": [
+          "ast_numeric_plus_one"
+        ]
+      }
+    }
+  ],
+  "mode": "spec_plus_implementation",
+  "seed": 7,
+  "spec": {
+    "declared_terms": [
+      "plus quantifier"
+    ],
+    "domain": "generic",
+    "path": "examples/realworld/retry_spec.md",
+    "title": "Retry / Backoff Logic"
+  },
+  "stable_behaviors": [
+    {
+      "args": [
+        0,
+        0.1,
+        2.0,
+        5.0
+      ],
+      "case": "generated_baseline",
+      "kwargs": {},
+      "reason": "baseline generated from function signature",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        -1,
+        0.1,
+        2.0,
+        5.0
+      ],
+      "case": "generated_max_attempts_7",
+      "kwargs": {},
+      "reason": "max_attempts boundary value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        0,
+        1.0,
+        2.0,
+        5.0
+      ],
+      "case": "generated_base_delay_11",
+      "kwargs": {},
+      "reason": "base_delay boundary value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        0,
+        -1.0,
+        2.0,
+        5.0
+      ],
+      "case": "generated_base_delay_12",
+      "kwargs": {},
+      "reason": "base_delay boundary value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        0,
+        1.2345,
+        2.0,
+        5.0
+      ],
+      "case": "generated_base_delay_13",
+      "kwargs": {},
+      "reason": "base_delay generated edge value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        0,
+        0.1,
+        0.1,
+        5.0
+      ],
+      "case": "generated_factor_14",
+      "kwargs": {},
+      "reason": "factor generated edge value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        0,
+        0.1,
+        1.0,
+        5.0
+      ],
+      "case": "generated_factor_15",
+      "kwargs": {},
+      "reason": "factor boundary value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        0,
+        0.1,
+        -1.0,
+        5.0
+      ],
+      "case": "generated_factor_16",
+      "kwargs": {},
+      "reason": "factor boundary value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        0,
+        0.1,
+        1.2345,
+        5.0
+      ],
+      "case": "generated_factor_17",
+      "kwargs": {},
+      "reason": "factor generated edge value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        0,
+        0.1,
+        2.0,
+        0.1
+      ],
+      "case": "generated_max_delay_18",
+      "kwargs": {},
+      "reason": "max_delay generated edge value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        0,
+        0.1,
+        2.0,
+        1.0
+      ],
+      "case": "generated_max_delay_19",
+      "kwargs": {},
+      "reason": "max_delay boundary value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        0,
+        0.1,
+        2.0,
+        -1.0
+      ],
+      "case": "generated_max_delay_20",
+      "kwargs": {},
+      "reason": "max_delay boundary value",
+      "source": "fuzz"
+    }
+  ],
+  "suggested_tests": [
+    {
+      "args": [
+        10,
+        0.1,
+        2.0,
+        5.0
+      ],
+      "candidate_outputs": {
+        "error:ValueError": [
+          "ast_numeric_plus_one"
+        ],
+        "value:[0.1, 0.2, 0.4, 0.8, 1.6, 3.2, 5.0, 5.0, 5.0, 5.0]": [
+          "ast_numeric_minus_one"
+        ],
+        "value:[0.1, 0.2, 0.4, 0.8, 1.6, 3.2, 5.0, 5.0, 5.0]": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "round_float_output",
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ],
+        "value:[0.1, 0.2, 0.4, 0.8, 1.6, 3.2, 5.0]": [
+          "dedupe_sequence_output"
+        ]
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "disagreement_trigger": "args=[10, 0.1, 2.0, 5.0], kwargs={} split candidates: ast_numeric_plus_one -> error:ValueError; ast_numeric_minus_one -> value:[0.1, 0.2, 0.4, 0.8, 1.6, 3.2, 5.0, 5.0, 5.0, 5.0]; target_implementation,none_is_invalid,none_as_empty_string,strip_string_inputs,casefold_string_inputs,ascii_fold_string_output,sort_collection_output,round_float_output,ast_compare_boundary_flip,ast_bool_operator_flip -> value:[0.1, 0.2, 0.4, 0.8, 1.6, 3.2, 5.0, 5.0, 5.0]; dedupe_sequence_output -> value:[0.1, 0.2, 0.4, 0.8, 1.6, 3.2, 5.0]",
+      "expected": [
+        0.1,
+        0.2,
+        0.4,
+        0.8,
+        1.6,
+        3.2,
+        5.0,
+        5.0,
+        5.0
+      ],
+      "expected_error": null,
+      "expected_repr": "[0.1, 0.2, 0.4, 0.8, 1.6, 3.2, 5.0, 5.0, 5.0]",
+      "finding_type": "likely ambiguity",
+      "kind": "regression",
+      "kwargs": {},
+      "likely_failure_modes": [
+        "underspecified edge-case semantics"
+      ],
+      "minimal_reproduction": "from retry import compute_backoff_delays\n\nresult = compute_backoff_delays(*[10, 0.1, 2.0, 5.0], **{})\nassert repr(result) == '[0.1, 0.2, 0.4, 0.8, 1.6, 3.2, 5.0, 5.0, 5.0]'",
+      "reason": "max_attempts generated edge value",
+      "source": "fuzz",
+      "test_name": "test_speccheck_generated_max_attempts_10_2",
+      "title": "Add regression for compute_backoff_delays deduplication behavior",
+      "why_it_matters": "deduplication behavior produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        2,
+        1.2345,
+        2.0,
+        5.0
+      ],
+      "candidate_outputs": {
+        "value:[1.2345, 2.469]": [
+          "ast_numeric_minus_one"
+        ],
+        "value:[1.2345]": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ],
+        "value:[1.23]": [
+          "round_float_output"
+        ],
+        "value:[]": [
+          "ast_numeric_plus_one"
+        ]
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "disagreement_trigger": "args=[2, 1.2345, 2.0, 5.0], kwargs={} split candidates: ast_numeric_minus_one -> value:[1.2345, 2.469]; target_implementation,none_is_invalid,none_as_empty_string,strip_string_inputs,casefold_string_inputs,ascii_fold_string_output,sort_collection_output,dedupe_sequence_output,ast_compare_boundary_flip,ast_bool_operator_flip -> value:[1.2345]; round_float_output -> value:[1.23]; ast_numeric_plus_one -> value:[]",
+      "expected": [
+        1.2345
+      ],
+      "expected_error": null,
+      "expected_repr": "[1.2345]",
+      "finding_type": "likely ambiguity",
+      "kind": "regression",
+      "kwargs": {},
+      "likely_failure_modes": [
+        "underspecified edge-case semantics"
+      ],
+      "minimal_reproduction": "from retry import compute_backoff_delays\n\nresult = compute_backoff_delays(*[2, 1.2345, 2.0, 5.0], **{})\nassert repr(result) == '[1.2345]'",
+      "reason": "paired boundary values from signature",
+      "source": "fuzz",
+      "test_name": "test_speccheck_generated_pair_39_3",
+      "title": "Add regression for compute_backoff_delays baseline behavior",
+      "why_it_matters": "baseline behavior produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    }
+  ],
+  "target": {
+    "docstring": "Return retry delays between attempts for an exponential backoff policy.",
+    "name": "compute_backoff_delays",
+    "path": "/Users/colinaulds/Desktop/projects/ensemble-speccheck/examples/realworld/retry.py",
+    "ref": "examples/realworld/retry.py::compute_backoff_delays",
+    "signature": "compute_backoff_delays(max_attempts: 'int', base_delay: 'float' = 0.1, factor: 'float' = 2.0, max_delay: 'float' = 5.0) -> 'list[float]'"
+  },
+  "tests_path": "examples/realworld/retry_tests.json",
+  "tool": "ensemble-speccheck",
+  "workflow": "python_function"
+}

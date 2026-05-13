@@ -1,0 +1,751 @@
+{
+  "ambiguity_analysis": [
+    {
+      "confidence_score": 0.5,
+      "disagreement_count": 7,
+      "example": "args=[{'host': ' api.local '}], kwargs={}",
+      "feature": "baseline behavior",
+      "message": "Behavior around baseline behavior appears underspecified."
+    },
+    {
+      "confidence_score": 0.6,
+      "disagreement_count": 2,
+      "example": "args=[{'timeout': None}], kwargs={}",
+      "feature": "None/null handling",
+      "message": "None/null handling is not pinned down by tests or spec text."
+    },
+    {
+      "confidence_score": 0.6,
+      "disagreement_count": 2,
+      "example": "args=[{'timeout': None}], kwargs={}",
+      "feature": "exception behavior",
+      "message": "Behavior around exception behavior appears underspecified."
+    },
+    {
+      "confidence_score": 0.4,
+      "disagreement_count": 1,
+      "example": "args=[{'host': '', 'port': 0}], kwargs={}",
+      "feature": "empty value handling",
+      "message": "Behavior around empty value handling appears underspecified."
+    }
+  ],
+  "candidate_failure_summary": [
+    {
+      "candidate": "ast_compare_boundary_flip",
+      "description": "AST-level mutation of validate_config: ast compare boundary flip.",
+      "error_count": 1,
+      "expected_mismatch_count": 3,
+      "implementation_class": "boundary_condition_change",
+      "minority_output_count": 10
+    },
+    {
+      "candidate": "ast_bool_operator_flip",
+      "description": "AST-level mutation of validate_config: ast bool operator flip.",
+      "error_count": 7,
+      "expected_mismatch_count": 2,
+      "implementation_class": "boolean_logic_change",
+      "minority_output_count": 7
+    },
+    {
+      "candidate": "ast_numeric_minus_one",
+      "description": "AST-level mutation of validate_config: ast numeric minus one.",
+      "error_count": 0,
+      "expected_mismatch_count": 2,
+      "implementation_class": "off_by_one_change",
+      "minority_output_count": 5
+    },
+    {
+      "candidate": "ast_numeric_plus_one",
+      "description": "AST-level mutation of validate_config: ast numeric plus one.",
+      "error_count": 0,
+      "expected_mismatch_count": 1,
+      "implementation_class": "off_by_one_change",
+      "minority_output_count": 4
+    },
+    {
+      "candidate": "none_is_invalid",
+      "description": "Raises TypeError when any input contains None.",
+      "error_count": 2,
+      "expected_mismatch_count": 0,
+      "implementation_class": "none_handling_change",
+      "minority_output_count": 2
+    },
+    {
+      "candidate": "none_as_empty_string",
+      "description": "Treats None inputs as empty strings before calling the target.",
+      "error_count": 1,
+      "expected_mismatch_count": 0,
+      "implementation_class": "none_handling_change",
+      "minority_output_count": 1
+    },
+    {
+      "candidate": "target_implementation",
+      "description": "The imported target function.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "real_implementation",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "strip_string_inputs",
+      "description": "Strips leading and trailing whitespace from all string inputs.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "whitespace_normalization_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "casefold_string_inputs",
+      "description": "Case-folds string inputs before calling the target.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "unicode_case_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "ascii_fold_string_output",
+      "description": "Normalizes Unicode output to ASCII-compatible text.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "unicode_normalization_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "sort_collection_output",
+      "description": "Sorts list-like and mapping-like output recursively.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "ordering_instability_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "dedupe_sequence_output",
+      "description": "Removes repeated values from list-like output recursively.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "deduplication_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "round_float_output",
+      "description": "Rounds floating-point output recursively to two decimal places.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "float_precision_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "drop_timezone_output",
+      "description": "Drops timezone information from date/time output.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "timezone_handling_change",
+      "minority_output_count": 0
+    }
+  ],
+  "confidence_summary": {
+    "candidate_count": 14,
+    "candidate_expected_mismatch_count": 3,
+    "case_count": 10,
+    "confidence": "exploratory",
+    "disagreement_count": 10,
+    "expected_violation_count": 0,
+    "finding_counts": {
+      "likely ambiguity": 2,
+      "weak disagreement": 8
+    },
+    "high_confidence_count": 0,
+    "stable_case_count": 0
+  },
+  "minimal_counterexamples": [
+    {
+      "case": {
+        "args": [
+          {
+            "timeout": null
+          }
+        ],
+        "kwargs": {},
+        "name": "generated_config_9",
+        "reason": "config generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "None/null handling",
+        "exception behavior"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "error:AttributeError": [
+          "ast_bool_operator_flip"
+        ],
+        "error:TypeError": [
+          "none_is_invalid"
+        ],
+        "value:{'errors': ['config required'], 'normalized': {}, 'ok': False}": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'errors': ['host required', 'timeout must be positive'], 'normalized': {'debug': False, 'port': 79}, 'ok': False}": [
+          "ast_numeric_minus_one"
+        ],
+        "value:{'errors': ['host required', 'timeout must be positive'], 'normalized': {'debug': False, 'port': 80}, 'ok': False}": [
+          "target_implementation",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_timezone_output"
+        ],
+        "value:{'errors': ['host required', 'timeout must be positive'], 'normalized': {'debug': False, 'port': 81}, 'ok': False}": [
+          "ast_numeric_plus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          null
+        ],
+        "kwargs": {},
+        "name": "generated_config_10",
+        "reason": "config None/null handling",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "None/null handling",
+        "exception behavior"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "error:AttributeError": [
+          "none_as_empty_string",
+          "ast_compare_boundary_flip"
+        ],
+        "error:TypeError": [
+          "none_is_invalid"
+        ],
+        "value:{'errors': ['config required'], 'normalized': {}, 'ok': False}": [
+          "target_implementation",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_timezone_output",
+          "ast_bool_operator_flip",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {
+            "host": " api.local "
+          }
+        ],
+        "kwargs": {},
+        "name": "accepts_minimal_config",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.5,
+      "expected_mismatches": [
+        "ast_compare_boundary_flip",
+        "ast_bool_operator_flip",
+        "ast_numeric_plus_one",
+        "ast_numeric_minus_one"
+      ],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:AttributeError": [
+          "ast_bool_operator_flip"
+        ],
+        "value:{'errors': ['config required'], 'normalized': {}, 'ok': False}": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'errors': [], 'normalized': {'debug': False, 'host': 'api.local', 'port': 79, 'timeout': 30.0}, 'ok': True}": [
+          "ast_numeric_minus_one"
+        ],
+        "value:{'errors': [], 'normalized': {'debug': False, 'host': 'api.local', 'port': 80, 'timeout': 30.0}, 'ok': True}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_timezone_output"
+        ],
+        "value:{'errors': [], 'normalized': {'debug': False, 'host': 'api.local', 'port': 81, 'timeout': 30.0}, 'ok': True}": [
+          "ast_numeric_plus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {
+            "host": "api.local",
+            "port": "8080"
+          }
+        ],
+        "kwargs": {},
+        "name": "coerces_string_port",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.5,
+      "expected_mismatches": [
+        "ast_compare_boundary_flip"
+      ],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "value:{'errors': ['config required'], 'normalized': {}, 'ok': False}": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'errors': [], 'normalized': {'debug': False, 'host': 'api.local', 'port': 8080, 'timeout': 30.0}, 'ok': True}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_timezone_output",
+          "ast_bool_operator_flip",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {
+            "host": "api.local",
+            "port": 0
+          }
+        ],
+        "kwargs": {},
+        "name": "rejects_port_zero",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.5,
+      "expected_mismatches": [
+        "ast_compare_boundary_flip",
+        "ast_bool_operator_flip",
+        "ast_numeric_minus_one"
+      ],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:AttributeError": [
+          "ast_bool_operator_flip"
+        ],
+        "value:{'errors': ['config required'], 'normalized': {}, 'ok': False}": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'errors': ['port must be 1..65535'], 'normalized': {'debug': False, 'host': 'api.local', 'timeout': 30.0}, 'ok': False}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_timezone_output",
+          "ast_numeric_plus_one"
+        ],
+        "value:{'errors': [], 'normalized': {'debug': False, 'host': 'api.local', 'port': 0, 'timeout': 30.0}, 'ok': True}": [
+          "ast_numeric_minus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {}
+        ],
+        "kwargs": {},
+        "name": "generated_baseline",
+        "reason": "baseline generated from function signature",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:AttributeError": [
+          "ast_bool_operator_flip"
+        ],
+        "value:{'errors': ['config required'], 'normalized': {}, 'ok': False}": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'errors': ['host required'], 'normalized': {'debug': False, 'port': 79, 'timeout': 30.0}, 'ok': False}": [
+          "ast_numeric_minus_one"
+        ],
+        "value:{'errors': ['host required'], 'normalized': {'debug': False, 'port': 80, 'timeout': 30.0}, 'ok': False}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_timezone_output"
+        ],
+        "value:{'errors': ['host required'], 'normalized': {'debug': False, 'port': 81, 'timeout': 30.0}, 'ok': False}": [
+          "ast_numeric_plus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {
+            "debug": false,
+            "host": "localhost",
+            "port": 8080
+          }
+        ],
+        "kwargs": {},
+        "name": "generated_config_5",
+        "reason": "config generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:AttributeError": [
+          "ast_bool_operator_flip"
+        ],
+        "value:{'errors': ['config required'], 'normalized': {}, 'ok': False}": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'errors': [], 'normalized': {'debug': False, 'host': 'localhost', 'port': 8080, 'timeout': 30.0}, 'ok': True}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_timezone_output",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {
+            "host": "",
+            "port": 0
+          }
+        ],
+        "kwargs": {},
+        "name": "generated_config_6",
+        "reason": "config generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "empty value handling"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:AttributeError": [
+          "ast_bool_operator_flip"
+        ],
+        "value:{'errors': ['config required'], 'normalized': {}, 'ok': False}": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'errors': ['host required', 'port must be 1..65535'], 'normalized': {'debug': False, 'timeout': 30.0}, 'ok': False}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_timezone_output",
+          "ast_numeric_plus_one"
+        ],
+        "value:{'errors': ['host required'], 'normalized': {'debug': False, 'port': 0, 'timeout': 30.0}, 'ok': False}": [
+          "ast_numeric_minus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {
+            "host": "localhost",
+            "port": "8080"
+          }
+        ],
+        "kwargs": {},
+        "name": "generated_config_7",
+        "reason": "config generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "value:{'errors': ['config required'], 'normalized': {}, 'ok': False}": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'errors': [], 'normalized': {'debug': False, 'host': 'localhost', 'port': 8080, 'timeout': 30.0}, 'ok': True}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_timezone_output",
+          "ast_bool_operator_flip",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {
+            "host": "localhost",
+            "port": 65536
+          }
+        ],
+        "kwargs": {},
+        "name": "generated_config_8",
+        "reason": "config generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:AttributeError": [
+          "ast_bool_operator_flip"
+        ],
+        "value:{'errors': ['config required'], 'normalized': {}, 'ok': False}": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'errors': ['port must be 1..65535'], 'normalized': {'debug': False, 'host': 'localhost', 'timeout': 30.0}, 'ok': False}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_timezone_output",
+          "ast_numeric_minus_one"
+        ],
+        "value:{'errors': [], 'normalized': {'debug': False, 'host': 'localhost', 'port': 65536, 'timeout': 30.0}, 'ok': True}": [
+          "ast_numeric_plus_one"
+        ]
+      }
+    }
+  ],
+  "mode": "spec_plus_implementation",
+  "seed": 7,
+  "spec": {
+    "declared_terms": [],
+    "domain": "generic",
+    "path": "examples/realworld/config_validation_spec.md",
+    "title": "Config Validation"
+  },
+  "stable_behaviors": [],
+  "suggested_tests": [
+    {
+      "args": [
+        {
+          "timeout": null
+        }
+      ],
+      "candidate_outputs": {
+        "error:AttributeError": [
+          "ast_bool_operator_flip"
+        ],
+        "error:TypeError": [
+          "none_is_invalid"
+        ],
+        "value:{'errors': ['config required'], 'normalized': {}, 'ok': False}": [
+          "ast_compare_boundary_flip"
+        ],
+        "value:{'errors': ['host required', 'timeout must be positive'], 'normalized': {'debug': False, 'port': 79}, 'ok': False}": [
+          "ast_numeric_minus_one"
+        ],
+        "value:{'errors': ['host required', 'timeout must be positive'], 'normalized': {'debug': False, 'port': 80}, 'ok': False}": [
+          "target_implementation",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_timezone_output"
+        ],
+        "value:{'errors': ['host required', 'timeout must be positive'], 'normalized': {'debug': False, 'port': 81}, 'ok': False}": [
+          "ast_numeric_plus_one"
+        ]
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "disagreement_trigger": "args=[{'timeout': None}], kwargs={} split candidates: ast_bool_operator_flip -> error:AttributeError; none_is_invalid -> error:TypeError; ast_compare_boundary_flip -> value:{'errors': ['config required'], 'normalized': {}, 'ok': False}; ast_numeric_minus_one -> value:{'errors': ['host required', 'timeout must be positive'], 'normalized': {'debug': False, 'port': 79}, 'ok': False}; target_implementation,none_as_empty_string,strip_string_inputs,casefold_string_inputs,ascii_fold_string_output,sort_collection_output,dedupe_sequence_output,round_float_output,drop_timezone_output -> value:{'errors': ['host required', 'timeout must be positive'], 'normalized': {'debug': False, 'port': 80}, 'ok': False}; ast_numeric_plus_one -> value:{'errors': ['host required', 'timeout must be positive'], 'normalized': {'debug': False, 'port': 81}, 'ok': False}",
+      "expected": {
+        "errors": [
+          "host required",
+          "timeout must be positive"
+        ],
+        "normalized": {
+          "debug": false,
+          "port": 80
+        },
+        "ok": false
+      },
+      "expected_error": null,
+      "expected_repr": "{'errors': ['host required', 'timeout must be positive'], 'normalized': {'debug': False, 'port': 80}, 'ok': False}",
+      "finding_type": "likely ambiguity",
+      "kind": "regression",
+      "kwargs": {},
+      "likely_failure_modes": [
+        "silent None coercion vs explicit rejection",
+        "exception type drift"
+      ],
+      "minimal_reproduction": "from config_validation import validate_config\n\nresult = validate_config(*[{'timeout': None}], **{})\nassert repr(result) == \"{'errors': ['host required', 'timeout must be positive'], 'normalized': {'debug': False, 'port': 80}, 'ok': False}\"",
+      "reason": "config generated edge value",
+      "source": "fuzz",
+      "test_name": "test_speccheck_generated_config_9_1",
+      "title": "Add regression for validate_config None/null handling",
+      "why_it_matters": "None/null handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        null
+      ],
+      "candidate_outputs": {
+        "error:AttributeError": [
+          "none_as_empty_string",
+          "ast_compare_boundary_flip"
+        ],
+        "error:TypeError": [
+          "none_is_invalid"
+        ],
+        "value:{'errors': ['config required'], 'normalized': {}, 'ok': False}": [
+          "target_implementation",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_timezone_output",
+          "ast_bool_operator_flip",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ]
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "disagreement_trigger": "args=[None], kwargs={} split candidates: none_as_empty_string,ast_compare_boundary_flip -> error:AttributeError; none_is_invalid -> error:TypeError; target_implementation,strip_string_inputs,casefold_string_inputs,ascii_fold_string_output,sort_collection_output,dedupe_sequence_output,round_float_output,drop_timezone_output,ast_bool_operator_flip,ast_numeric_plus_one,ast_numeric_minus_one -> value:{'errors': ['config required'], 'normalized': {}, 'ok': False}",
+      "expected": {
+        "errors": [
+          "config required"
+        ],
+        "normalized": {},
+        "ok": false
+      },
+      "expected_error": null,
+      "expected_repr": "{'errors': ['config required'], 'normalized': {}, 'ok': False}",
+      "finding_type": "likely ambiguity",
+      "kind": "regression",
+      "kwargs": {},
+      "likely_failure_modes": [
+        "silent None coercion vs explicit rejection",
+        "exception type drift"
+      ],
+      "minimal_reproduction": "from config_validation import validate_config\n\nresult = validate_config(*[None], **{})\nassert repr(result) == \"{'errors': ['config required'], 'normalized': {}, 'ok': False}\"",
+      "reason": "config None/null handling",
+      "source": "fuzz",
+      "test_name": "test_speccheck_generated_config_10_2",
+      "title": "Add regression for validate_config None/null handling",
+      "why_it_matters": "None/null handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    }
+  ],
+  "target": {
+    "docstring": "Validate and normalize a service config dictionary.",
+    "name": "validate_config",
+    "path": "/Users/colinaulds/Desktop/projects/ensemble-speccheck/examples/realworld/config_validation.py",
+    "ref": "examples/realworld/config_validation.py::validate_config",
+    "signature": "validate_config(config: 'dict[str, object] | None') -> 'dict[str, object]'"
+  },
+  "tests_path": "examples/realworld/config_validation_tests.json",
+  "tool": "ensemble-speccheck",
+  "workflow": "python_function"
+}

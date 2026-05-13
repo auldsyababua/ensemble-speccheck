@@ -1,0 +1,826 @@
+{
+  "ambiguity_analysis": [
+    {
+      "confidence_score": 0.7,
+      "disagreement_count": 3,
+      "example": "args=['2024-01-02'], kwargs={}",
+      "feature": "date-only parsing semantics",
+      "message": "Date-only input semantics differ from datetime input semantics and need an explicit contract."
+    },
+    {
+      "confidence_score": 0.7,
+      "disagreement_count": 2,
+      "example": "args=['2024-01-02T03:04:05Z'], kwargs={}",
+      "feature": "timezone handling",
+      "message": "Timezone handling differs across plausible implementations."
+    },
+    {
+      "confidence_score": 0.6,
+      "disagreement_count": 1,
+      "example": "args=['2024-01-02T03:04:05', True], kwargs={}",
+      "feature": "baseline behavior",
+      "message": "Behavior around baseline behavior appears underspecified."
+    },
+    {
+      "confidence_score": 0.6,
+      "disagreement_count": 1,
+      "example": "args=[None, True], kwargs={}",
+      "feature": "None/null handling",
+      "message": "None/null handling is not pinned down by tests or spec text."
+    },
+    {
+      "confidence_score": 0.6,
+      "disagreement_count": 1,
+      "example": "args=[None, True], kwargs={}",
+      "feature": "exception behavior",
+      "message": "Behavior around exception behavior appears underspecified."
+    }
+  ],
+  "candidate_failure_summary": [
+    {
+      "candidate": "ast_compare_boundary_flip",
+      "description": "AST-level mutation of parse_date: ast compare boundary flip.",
+      "error_count": 1,
+      "expected_mismatch_count": 2,
+      "implementation_class": "boundary_condition_change",
+      "minority_output_count": 7
+    },
+    {
+      "candidate": "drop_timezone_output",
+      "description": "Drops timezone information from date/time output.",
+      "error_count": 0,
+      "expected_mismatch_count": 2,
+      "implementation_class": "timezone_handling_change",
+      "minority_output_count": 6
+    },
+    {
+      "candidate": "ast_numeric_plus_one",
+      "description": "AST-level mutation of parse_date: ast numeric plus one.",
+      "error_count": 0,
+      "expected_mismatch_count": 2,
+      "implementation_class": "off_by_one_change",
+      "minority_output_count": 4
+    },
+    {
+      "candidate": "ast_numeric_minus_one",
+      "description": "AST-level mutation of parse_date: ast numeric minus one.",
+      "error_count": 0,
+      "expected_mismatch_count": 2,
+      "implementation_class": "off_by_one_change",
+      "minority_output_count": 4
+    },
+    {
+      "candidate": "casefold_string_inputs",
+      "description": "Case-folds string inputs before calling the target.",
+      "error_count": 0,
+      "expected_mismatch_count": 1,
+      "implementation_class": "unicode_case_change",
+      "minority_output_count": 3
+    },
+    {
+      "candidate": "none_is_invalid",
+      "description": "Raises TypeError when any input contains None.",
+      "error_count": 1,
+      "expected_mismatch_count": 0,
+      "implementation_class": "none_handling_change",
+      "minority_output_count": 1
+    },
+    {
+      "candidate": "target_implementation",
+      "description": "The imported target function.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "real_implementation",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "none_as_empty_string",
+      "description": "Treats None inputs as empty strings before calling the target.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "none_handling_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "strip_string_inputs",
+      "description": "Strips leading and trailing whitespace from all string inputs.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "whitespace_normalization_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "ascii_fold_string_output",
+      "description": "Normalizes Unicode output to ASCII-compatible text.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "unicode_normalization_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "sort_collection_output",
+      "description": "Sorts list-like and mapping-like output recursively.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "ordering_instability_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "dedupe_sequence_output",
+      "description": "Removes repeated values from list-like output recursively.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "deduplication_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "round_float_output",
+      "description": "Rounds floating-point output recursively to two decimal places.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "float_precision_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "ast_bool_operator_flip",
+      "description": "AST-level mutation of parse_date: ast bool operator flip.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "boolean_logic_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "ast_string_empty_boundary",
+      "description": "AST-level mutation of parse_date: ast string empty boundary.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "edge_case_handling_change",
+      "minority_output_count": 0
+    }
+  ],
+  "confidence_summary": {
+    "candidate_count": 15,
+    "candidate_expected_mismatch_count": 2,
+    "case_count": 12,
+    "confidence": "exploratory",
+    "disagreement_count": 7,
+    "expected_violation_count": 0,
+    "finding_counts": {
+      "likely ambiguity": 5,
+      "weak disagreement": 2
+    },
+    "high_confidence_count": 0,
+    "stable_case_count": 5
+  },
+  "minimal_counterexamples": [
+    {
+      "case": {
+        "args": [
+          "2024-01-02"
+        ],
+        "kwargs": {},
+        "name": "date_only_assumes_utc_midnight",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.7,
+      "expected_mismatches": [
+        "drop_timezone_output",
+        "ast_compare_boundary_flip",
+        "ast_numeric_plus_one",
+        "ast_numeric_minus_one"
+      ],
+      "features": [
+        "date-only parsing semantics"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "value:'2024-01-02T00:00:00'": [
+          "drop_timezone_output"
+        ],
+        "value:'2024-01-02T00:00:00+00:00'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip",
+          "ast_string_empty_boundary"
+        ],
+        "value:'2024-01-02T01:01:01+00:00'": [
+          "ast_numeric_plus_one"
+        ],
+        "value:None": [
+          "ast_compare_boundary_flip",
+          "ast_numeric_minus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "2024-01-02T03:04:05Z"
+        ],
+        "kwargs": {},
+        "name": "z_suffix_becomes_utc_offset",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.7,
+      "expected_mismatches": [
+        "casefold_string_inputs",
+        "drop_timezone_output",
+        "ast_compare_boundary_flip",
+        "ast_numeric_plus_one",
+        "ast_numeric_minus_one"
+      ],
+      "features": [
+        "timezone handling"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "value:'2024-01-02T03:04:05'": [
+          "drop_timezone_output"
+        ],
+        "value:'2024-01-02T03:04:05+00:00'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip",
+          "ast_string_empty_boundary"
+        ],
+        "value:None": [
+          "casefold_string_inputs",
+          "ast_compare_boundary_flip",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "2024-01-02",
+          true
+        ],
+        "kwargs": {},
+        "name": "generated_value_5",
+        "reason": "value generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "date-only parsing semantics"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "value:'2024-01-02T00:00:00'": [
+          "drop_timezone_output"
+        ],
+        "value:'2024-01-02T00:00:00+00:00'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip",
+          "ast_string_empty_boundary"
+        ],
+        "value:'2024-01-02T01:01:01+00:00'": [
+          "ast_numeric_plus_one"
+        ],
+        "value:None": [
+          "ast_compare_boundary_flip",
+          "ast_numeric_minus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "2024-02-29",
+          true
+        ],
+        "kwargs": {},
+        "name": "generated_value_6",
+        "reason": "value generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "date-only parsing semantics"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "value:'2024-02-29T00:00:00'": [
+          "drop_timezone_output"
+        ],
+        "value:'2024-02-29T00:00:00+00:00'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip",
+          "ast_string_empty_boundary"
+        ],
+        "value:'2024-02-29T01:01:01+00:00'": [
+          "ast_numeric_plus_one"
+        ],
+        "value:None": [
+          "ast_compare_boundary_flip",
+          "ast_numeric_minus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "2024-01-02T03:04:05",
+          true
+        ],
+        "kwargs": {},
+        "name": "generated_value_8",
+        "reason": "value timezone handling",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "value:'2024-01-02T00:00:00+00:00'": [
+          "casefold_string_inputs"
+        ],
+        "value:'2024-01-02T03:04:05'": [
+          "drop_timezone_output"
+        ],
+        "value:'2024-01-02T03:04:05+00:00'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one",
+          "ast_string_empty_boundary"
+        ],
+        "value:None": [
+          "ast_compare_boundary_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "2024-01-02T03:04:05+0000",
+          true
+        ],
+        "kwargs": {},
+        "name": "generated_value_9",
+        "reason": "value timezone handling",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "timezone handling"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "value:'2024-01-02T00:00:00+00:00'": [
+          "casefold_string_inputs"
+        ],
+        "value:'2024-01-02T03:04:05'": [
+          "drop_timezone_output"
+        ],
+        "value:'2024-01-02T03:04:05+00:00'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one",
+          "ast_string_empty_boundary"
+        ],
+        "value:None": [
+          "ast_compare_boundary_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          null,
+          true
+        ],
+        "kwargs": {},
+        "name": "generated_value_12",
+        "reason": "value None/null handling",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "None/null handling",
+        "exception behavior"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "error:AttributeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "error:TypeError": [
+          "none_is_invalid"
+        ],
+        "value:None": [
+          "target_implementation",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_timezone_output",
+          "ast_bool_operator_flip",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one",
+          "ast_string_empty_boundary"
+        ]
+      }
+    }
+  ],
+  "mode": "spec_plus_implementation",
+  "seed": 7,
+  "spec": {
+    "declared_terms": [],
+    "domain": "generic",
+    "path": "examples/realworld/date_utils_spec.md",
+    "title": "Date Parsing"
+  },
+  "stable_behaviors": [
+    {
+      "args": [
+        "2023-02-29"
+      ],
+      "case": "invalid_date_is_none",
+      "kwargs": {},
+      "reason": "",
+      "source": "tests"
+    },
+    {
+      "args": [
+        "",
+        true
+      ],
+      "case": "generated_baseline",
+      "kwargs": {},
+      "reason": "baseline generated from function signature",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        "2023-02-29",
+        true
+      ],
+      "case": "generated_value_7",
+      "kwargs": {},
+      "reason": "value generated edge value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        "2024-01-02T03:04:05Z",
+        true
+      ],
+      "case": "generated_value_8",
+      "kwargs": {},
+      "reason": "value timezone handling",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        "2024-01-02T03:04:05+00:00",
+        true
+      ],
+      "case": "generated_value_9",
+      "kwargs": {},
+      "reason": "value timezone handling",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        "01/02/2024",
+        true
+      ],
+      "case": "generated_value_10",
+      "kwargs": {},
+      "reason": "value generated edge value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        "2024-01-02 ",
+        true
+      ],
+      "case": "generated_value_11",
+      "kwargs": {},
+      "reason": "value surrounding whitespace",
+      "source": "fuzz"
+    }
+  ],
+  "suggested_tests": [
+    {
+      "args": [
+        "2024-01-02",
+        true
+      ],
+      "candidate_outputs": {
+        "value:'2024-01-02T00:00:00'": [
+          "drop_timezone_output"
+        ],
+        "value:'2024-01-02T00:00:00+00:00'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip",
+          "ast_string_empty_boundary"
+        ],
+        "value:'2024-01-02T01:01:01+00:00'": [
+          "ast_numeric_plus_one"
+        ],
+        "value:None": [
+          "ast_compare_boundary_flip",
+          "ast_numeric_minus_one"
+        ]
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "disagreement_trigger": "args=['2024-01-02', True], kwargs={} split candidates: drop_timezone_output -> value:'2024-01-02T00:00:00'; target_implementation,none_is_invalid,none_as_empty_string,strip_string_inputs,casefold_string_inputs,ascii_fold_string_output,sort_collection_output,dedupe_sequence_output,round_float_output,ast_bool_operator_flip,ast_string_empty_boundary -> value:'2024-01-02T00:00:00+00:00'; ast_numeric_plus_one -> value:'2024-01-02T01:01:01+00:00'; ast_compare_boundary_flip,ast_numeric_minus_one -> value:None",
+      "expected": "2024-01-02T00:00:00+00:00",
+      "expected_error": null,
+      "expected_repr": "'2024-01-02T00:00:00+00:00'",
+      "finding_type": "likely ambiguity",
+      "kind": "regression",
+      "kwargs": {},
+      "likely_failure_modes": [
+        "midnight default and timezone attachment"
+      ],
+      "minimal_reproduction": "from date_utils import parse_date\n\nresult = parse_date(*['2024-01-02', True], **{})\nassert repr(result) == \"'2024-01-02T00:00:00+00:00'\"",
+      "reason": "value generated edge value",
+      "source": "fuzz",
+      "test_name": "test_speccheck_generated_value_5_3",
+      "title": "Add regression for parse_date date-only parsing semantics",
+      "why_it_matters": "date-only parsing semantics produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        "2024-02-29",
+        true
+      ],
+      "candidate_outputs": {
+        "value:'2024-02-29T00:00:00'": [
+          "drop_timezone_output"
+        ],
+        "value:'2024-02-29T00:00:00+00:00'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip",
+          "ast_string_empty_boundary"
+        ],
+        "value:'2024-02-29T01:01:01+00:00'": [
+          "ast_numeric_plus_one"
+        ],
+        "value:None": [
+          "ast_compare_boundary_flip",
+          "ast_numeric_minus_one"
+        ]
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "disagreement_trigger": "args=['2024-02-29', True], kwargs={} split candidates: drop_timezone_output -> value:'2024-02-29T00:00:00'; target_implementation,none_is_invalid,none_as_empty_string,strip_string_inputs,casefold_string_inputs,ascii_fold_string_output,sort_collection_output,dedupe_sequence_output,round_float_output,ast_bool_operator_flip,ast_string_empty_boundary -> value:'2024-02-29T00:00:00+00:00'; ast_numeric_plus_one -> value:'2024-02-29T01:01:01+00:00'; ast_compare_boundary_flip,ast_numeric_minus_one -> value:None",
+      "expected": "2024-02-29T00:00:00+00:00",
+      "expected_error": null,
+      "expected_repr": "'2024-02-29T00:00:00+00:00'",
+      "finding_type": "likely ambiguity",
+      "kind": "regression",
+      "kwargs": {},
+      "likely_failure_modes": [
+        "midnight default and timezone attachment"
+      ],
+      "minimal_reproduction": "from date_utils import parse_date\n\nresult = parse_date(*['2024-02-29', True], **{})\nassert repr(result) == \"'2024-02-29T00:00:00+00:00'\"",
+      "reason": "value generated edge value",
+      "source": "fuzz",
+      "test_name": "test_speccheck_generated_value_6_4",
+      "title": "Add regression for parse_date date-only parsing semantics",
+      "why_it_matters": "date-only parsing semantics produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        "2024-01-02T03:04:05",
+        true
+      ],
+      "candidate_outputs": {
+        "value:'2024-01-02T00:00:00+00:00'": [
+          "casefold_string_inputs"
+        ],
+        "value:'2024-01-02T03:04:05'": [
+          "drop_timezone_output"
+        ],
+        "value:'2024-01-02T03:04:05+00:00'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one",
+          "ast_string_empty_boundary"
+        ],
+        "value:None": [
+          "ast_compare_boundary_flip"
+        ]
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "disagreement_trigger": "args=['2024-01-02T03:04:05', True], kwargs={} split candidates: casefold_string_inputs -> value:'2024-01-02T00:00:00+00:00'; drop_timezone_output -> value:'2024-01-02T03:04:05'; target_implementation,none_is_invalid,none_as_empty_string,strip_string_inputs,ascii_fold_string_output,sort_collection_output,dedupe_sequence_output,round_float_output,ast_bool_operator_flip,ast_numeric_plus_one,ast_numeric_minus_one,ast_string_empty_boundary -> value:'2024-01-02T03:04:05+00:00'; ast_compare_boundary_flip -> value:None",
+      "expected": "2024-01-02T03:04:05+00:00",
+      "expected_error": null,
+      "expected_repr": "'2024-01-02T03:04:05+00:00'",
+      "finding_type": "likely ambiguity",
+      "kind": "regression",
+      "kwargs": {},
+      "likely_failure_modes": [
+        "underspecified edge-case semantics"
+      ],
+      "minimal_reproduction": "from date_utils import parse_date\n\nresult = parse_date(*['2024-01-02T03:04:05', True], **{})\nassert repr(result) == \"'2024-01-02T03:04:05+00:00'\"",
+      "reason": "value timezone handling",
+      "source": "fuzz",
+      "test_name": "test_speccheck_generated_value_8_5",
+      "title": "Add regression for parse_date baseline behavior",
+      "why_it_matters": "baseline behavior produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        "2024-01-02T03:04:05+0000",
+        true
+      ],
+      "candidate_outputs": {
+        "value:'2024-01-02T00:00:00+00:00'": [
+          "casefold_string_inputs"
+        ],
+        "value:'2024-01-02T03:04:05'": [
+          "drop_timezone_output"
+        ],
+        "value:'2024-01-02T03:04:05+00:00'": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one",
+          "ast_string_empty_boundary"
+        ],
+        "value:None": [
+          "ast_compare_boundary_flip"
+        ]
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "disagreement_trigger": "args=['2024-01-02T03:04:05+0000', True], kwargs={} split candidates: casefold_string_inputs -> value:'2024-01-02T00:00:00+00:00'; drop_timezone_output -> value:'2024-01-02T03:04:05'; target_implementation,none_is_invalid,none_as_empty_string,strip_string_inputs,ascii_fold_string_output,sort_collection_output,dedupe_sequence_output,round_float_output,ast_bool_operator_flip,ast_numeric_plus_one,ast_numeric_minus_one,ast_string_empty_boundary -> value:'2024-01-02T03:04:05+00:00'; ast_compare_boundary_flip -> value:None",
+      "expected": "2024-01-02T03:04:05+00:00",
+      "expected_error": null,
+      "expected_repr": "'2024-01-02T03:04:05+00:00'",
+      "finding_type": "likely ambiguity",
+      "kind": "regression",
+      "kwargs": {},
+      "likely_failure_modes": [
+        "naive vs timezone-aware values"
+      ],
+      "minimal_reproduction": "from date_utils import parse_date\n\nresult = parse_date(*['2024-01-02T03:04:05+0000', True], **{})\nassert repr(result) == \"'2024-01-02T03:04:05+00:00'\"",
+      "reason": "value timezone handling",
+      "source": "fuzz",
+      "test_name": "test_speccheck_generated_value_9_6",
+      "title": "Add regression for parse_date timezone handling",
+      "why_it_matters": "timezone handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        null,
+        true
+      ],
+      "candidate_outputs": {
+        "error:AttributeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "error:TypeError": [
+          "none_is_invalid"
+        ],
+        "value:None": [
+          "target_implementation",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "drop_timezone_output",
+          "ast_bool_operator_flip",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one",
+          "ast_string_empty_boundary"
+        ]
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "disagreement_trigger": "args=[None, True], kwargs={} split candidates: ast_compare_boundary_flip -> error:AttributeError; none_is_invalid -> error:TypeError; target_implementation,none_as_empty_string,strip_string_inputs,casefold_string_inputs,ascii_fold_string_output,sort_collection_output,dedupe_sequence_output,round_float_output,drop_timezone_output,ast_bool_operator_flip,ast_numeric_plus_one,ast_numeric_minus_one,ast_string_empty_boundary -> value:None",
+      "expected": null,
+      "expected_error": null,
+      "expected_repr": "None",
+      "finding_type": "likely ambiguity",
+      "kind": "regression",
+      "kwargs": {},
+      "likely_failure_modes": [
+        "silent None coercion vs explicit rejection",
+        "exception type drift"
+      ],
+      "minimal_reproduction": "from date_utils import parse_date\n\nresult = parse_date(*[None, True], **{})\nassert repr(result) == 'None'",
+      "reason": "value None/null handling",
+      "source": "fuzz",
+      "test_name": "test_speccheck_generated_value_12_7",
+      "title": "Add regression for parse_date None/null handling",
+      "why_it_matters": "None/null handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    }
+  ],
+  "target": {
+    "docstring": "Parse a date/time string and return a normalized ISO timestamp.",
+    "name": "parse_date",
+    "path": "/Users/colinaulds/Desktop/projects/ensemble-speccheck/examples/realworld/date_utils.py",
+    "ref": "examples/realworld/date_utils.py::parse_date",
+    "signature": "parse_date(value: 'str | None', assume_utc: 'bool' = True) -> 'str | None'"
+  },
+  "tests_path": "examples/realworld/date_utils_tests.json",
+  "tool": "ensemble-speccheck",
+  "workflow": "python_function"
+}

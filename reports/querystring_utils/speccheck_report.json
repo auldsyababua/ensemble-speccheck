@@ -1,0 +1,927 @@
+{
+  "ambiguity_analysis": [
+    {
+      "confidence_score": 0.7,
+      "disagreement_count": 11,
+      "example": "args=['a=1&a=2'], kwargs={}",
+      "feature": "querystring parsing semantics",
+      "message": "Repeated keys, blank values, and percent-decoding need explicit querystring semantics."
+    },
+    {
+      "confidence_score": 0.7,
+      "disagreement_count": 2,
+      "example": "args=[None], kwargs={}",
+      "feature": "None/null handling",
+      "message": "None/null handling is not pinned down by tests or spec text."
+    },
+    {
+      "confidence_score": 0.7,
+      "disagreement_count": 2,
+      "example": "args=[None], kwargs={}",
+      "feature": "exception behavior",
+      "message": "Behavior around exception behavior appears underspecified."
+    },
+    {
+      "confidence_score": 0.7,
+      "disagreement_count": 1,
+      "example": "args=['a=1&a=1'], kwargs={}",
+      "feature": "deduplication behavior",
+      "message": "Ordering and duplicate preservation differ across plausible outputs."
+    }
+  ],
+  "candidate_failure_summary": [
+    {
+      "candidate": "ast_compare_boundary_flip",
+      "description": "AST-level mutation of parse_querystring: ast compare boundary flip.",
+      "error_count": 2,
+      "expected_mismatch_count": 5,
+      "implementation_class": "boundary_condition_change",
+      "minority_output_count": 13
+    },
+    {
+      "candidate": "first_value_for_lists_output",
+      "description": "Collapses list values in mappings to their first value.",
+      "error_count": 0,
+      "expected_mismatch_count": 2,
+      "implementation_class": "querystring_semantics_change",
+      "minority_output_count": 4
+    },
+    {
+      "candidate": "none_is_invalid",
+      "description": "Raises TypeError when any input contains None.",
+      "error_count": 2,
+      "expected_mismatch_count": 1,
+      "implementation_class": "none_handling_change",
+      "minority_output_count": 2
+    },
+    {
+      "candidate": "dedupe_sequence_output",
+      "description": "Removes repeated values from list-like output recursively.",
+      "error_count": 0,
+      "expected_mismatch_count": 1,
+      "implementation_class": "deduplication_change",
+      "minority_output_count": 1
+    },
+    {
+      "candidate": "casefold_string_inputs",
+      "description": "Case-folds string inputs before calling the target.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "unicode_case_change",
+      "minority_output_count": 1
+    },
+    {
+      "candidate": "target_implementation",
+      "description": "The imported target function.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "real_implementation",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "none_as_empty_string",
+      "description": "Treats None inputs as empty strings before calling the target.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "none_handling_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "strip_string_inputs",
+      "description": "Strips leading and trailing whitespace from all string inputs.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "whitespace_normalization_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "ascii_fold_string_output",
+      "description": "Normalizes Unicode output to ASCII-compatible text.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "unicode_normalization_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "sort_collection_output",
+      "description": "Sorts list-like and mapping-like output recursively.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "ordering_instability_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "round_float_output",
+      "description": "Rounds floating-point output recursively to two decimal places.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "float_precision_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "ast_numeric_plus_one",
+      "description": "AST-level mutation of parse_querystring: ast numeric plus one.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "off_by_one_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "ast_numeric_minus_one",
+      "description": "AST-level mutation of parse_querystring: ast numeric minus one.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "off_by_one_change",
+      "minority_output_count": 0
+    }
+  ],
+  "confidence_summary": {
+    "candidate_count": 13,
+    "candidate_expected_mismatch_count": 5,
+    "case_count": 16,
+    "confidence": "exploratory",
+    "disagreement_count": 13,
+    "expected_violation_count": 0,
+    "finding_counts": {
+      "likely ambiguity": 4,
+      "weak disagreement": 9
+    },
+    "high_confidence_count": 0,
+    "stable_case_count": 3
+  },
+  "minimal_counterexamples": [
+    {
+      "case": {
+        "args": [
+          "a=1&a=2"
+        ],
+        "kwargs": {},
+        "name": "preserves_repeated_keys",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.7,
+      "expected_mismatches": [
+        "first_value_for_lists_output",
+        "ast_compare_boundary_flip"
+      ],
+      "features": [
+        "querystring parsing semantics"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "value:{'a': '1'}": [
+          "first_value_for_lists_output"
+        ],
+        "value:{'a': ['1', '2']}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ],
+        "value:{}": [
+          "ast_compare_boundary_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "a=1&a=1"
+        ],
+        "kwargs": {},
+        "name": "preserves_duplicate_values",
+        "reason": "Duplicate values matter for some filters and signed callback payloads.",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.7,
+      "expected_mismatches": [
+        "dedupe_sequence_output",
+        "first_value_for_lists_output",
+        "ast_compare_boundary_flip"
+      ],
+      "features": [
+        "querystring parsing semantics",
+        "deduplication behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "value:{'a': '1'}": [
+          "first_value_for_lists_output"
+        ],
+        "value:{'a': ['1', '1']}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "round_float_output",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ],
+        "value:{'a': ['1']}": [
+          "dedupe_sequence_output"
+        ],
+        "value:{}": [
+          "ast_compare_boundary_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          null
+        ],
+        "kwargs": {},
+        "name": "none_is_empty_query",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.7,
+      "expected_mismatches": [
+        "none_is_invalid",
+        "ast_compare_boundary_flip"
+      ],
+      "features": [
+        "None/null handling",
+        "exception behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "error:AttributeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "error:TypeError": [
+          "none_is_invalid"
+        ],
+        "value:{}": [
+          "target_implementation",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "first_value_for_lists_output",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "a=1&a=2",
+          false
+        ],
+        "kwargs": {},
+        "name": "generated_query_8",
+        "reason": "query generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "querystring parsing semantics"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "value:{'a': '1'}": [
+          "first_value_for_lists_output"
+        ],
+        "value:{'a': ['1', '2']}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ],
+        "value:{}": [
+          "ast_compare_boundary_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "weird=%ZZ",
+          false
+        ],
+        "kwargs": {},
+        "name": "generated_query_12",
+        "reason": "query timezone handling",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "querystring parsing semantics"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "value:{'weird': '%ZZ'}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "first_value_for_lists_output",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ],
+        "value:{'weird': '%zz'}": [
+          "casefold_string_inputs"
+        ],
+        "value:{}": [
+          "ast_compare_boundary_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          null,
+          false
+        ],
+        "kwargs": {},
+        "name": "generated_query_13",
+        "reason": "query None/null handling",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "None/null handling",
+        "exception behavior"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "error:AttributeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "error:TypeError": [
+          "none_is_invalid"
+        ],
+        "value:{}": [
+          "target_implementation",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "first_value_for_lists_output",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "a=1&a=2",
+          true
+        ],
+        "kwargs": {},
+        "name": "generated_pair_16",
+        "reason": "paired boundary values from signature",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "querystring parsing semantics"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "value:{'a': '1'}": [
+          "first_value_for_lists_output"
+        ],
+        "value:{'a': ['1', '2']}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ],
+        "value:{}": [
+          "ast_compare_boundary_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "a=1&b=2"
+        ],
+        "kwargs": {},
+        "name": "parses_simple_pairs",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.5,
+      "expected_mismatches": [
+        "ast_compare_boundary_flip"
+      ],
+      "features": [
+        "querystring parsing semantics"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "value:{'a': '1', 'b': '2'}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "first_value_for_lists_output",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ],
+        "value:{}": [
+          "ast_compare_boundary_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "empty=&flag",
+          true
+        ],
+        "kwargs": {},
+        "name": "keeps_blank_when_requested",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.5,
+      "expected_mismatches": [
+        "ast_compare_boundary_flip"
+      ],
+      "features": [
+        "querystring parsing semantics"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "value:{'empty': '', 'flag': ''}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "first_value_for_lists_output",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ],
+        "value:{}": [
+          "ast_compare_boundary_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "a=1&b=2",
+          false
+        ],
+        "kwargs": {},
+        "name": "generated_query_7",
+        "reason": "query generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "querystring parsing semantics"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "value:{'a': '1', 'b': '2'}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "first_value_for_lists_output",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ],
+        "value:{}": [
+          "ast_compare_boundary_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "q=a+b",
+          false
+        ],
+        "kwargs": {},
+        "name": "generated_query_10",
+        "reason": "query generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "querystring parsing semantics"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "value:{'q': 'a b'}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "first_value_for_lists_output",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ],
+        "value:{}": [
+          "ast_compare_boundary_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "q=a%20b",
+          false
+        ],
+        "kwargs": {},
+        "name": "generated_query_11",
+        "reason": "query generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "querystring parsing semantics"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "value:{'q': 'a b'}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "first_value_for_lists_output",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ],
+        "value:{}": [
+          "ast_compare_boundary_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          "a=1&b=2",
+          true
+        ],
+        "kwargs": {},
+        "name": "generated_pair_15",
+        "reason": "paired boundary values from signature",
+        "source": "fuzz"
+      },
+      "confidence_label": "weak disagreement",
+      "confidence_score": 0.4,
+      "expected_mismatches": [],
+      "features": [
+        "querystring parsing semantics"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "value:{'a': '1', 'b': '2'}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "first_value_for_lists_output",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ],
+        "value:{}": [
+          "ast_compare_boundary_flip"
+        ]
+      }
+    }
+  ],
+  "mode": "spec_plus_implementation",
+  "seed": 7,
+  "spec": {
+    "declared_terms": [
+      "escaping",
+      "invalid pattern handling",
+      "optional quantifier",
+      "plus quantifier"
+    ],
+    "domain": "generic",
+    "path": "examples/realworld/querystring_utils_spec.md",
+    "title": "Querystring Parsing"
+  },
+  "stable_behaviors": [
+    {
+      "args": [
+        "",
+        false
+      ],
+      "case": "generated_baseline",
+      "kwargs": {},
+      "reason": "baseline generated from function signature",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        "empty=&flag",
+        false
+      ],
+      "case": "generated_query_9",
+      "kwargs": {},
+      "reason": "query generated edge value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        "",
+        true
+      ],
+      "case": "generated_keep_blank_14",
+      "kwargs": {},
+      "reason": "keep_blank boundary value",
+      "source": "fuzz"
+    }
+  ],
+  "suggested_tests": [
+    {
+      "args": [
+        "a=1&a=2",
+        false
+      ],
+      "candidate_outputs": {
+        "value:{'a': '1'}": [
+          "first_value_for_lists_output"
+        ],
+        "value:{'a': ['1', '2']}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ],
+        "value:{}": [
+          "ast_compare_boundary_flip"
+        ]
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "disagreement_trigger": "args=['a=1&a=2', False], kwargs={} split candidates: first_value_for_lists_output -> value:{'a': '1'}; target_implementation,none_is_invalid,none_as_empty_string,strip_string_inputs,casefold_string_inputs,ascii_fold_string_output,sort_collection_output,dedupe_sequence_output,round_float_output,ast_numeric_plus_one,ast_numeric_minus_one -> value:{'a': ['1', '2']}; ast_compare_boundary_flip -> value:{}",
+      "expected": {
+        "a": [
+          "1",
+          "2"
+        ]
+      },
+      "expected_error": null,
+      "expected_repr": "{'a': ['1', '2']}",
+      "finding_type": "likely ambiguity",
+      "kind": "regression",
+      "kwargs": {},
+      "likely_failure_modes": [
+        "first-value vs multi-value parsing"
+      ],
+      "minimal_reproduction": "from querystring_utils import parse_querystring\n\nresult = parse_querystring(*['a=1&a=2', False], **{})\nassert repr(result) == \"{'a': ['1', '2']}\"",
+      "reason": "query generated edge value",
+      "source": "fuzz",
+      "test_name": "test_speccheck_generated_query_8_4",
+      "title": "Add regression for parse_querystring querystring parsing semantics",
+      "why_it_matters": "querystring parsing semantics produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        "weird=%ZZ",
+        false
+      ],
+      "candidate_outputs": {
+        "value:{'weird': '%ZZ'}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "first_value_for_lists_output",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ],
+        "value:{'weird': '%zz'}": [
+          "casefold_string_inputs"
+        ],
+        "value:{}": [
+          "ast_compare_boundary_flip"
+        ]
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "disagreement_trigger": "args=['weird=%ZZ', False], kwargs={} split candidates: target_implementation,none_is_invalid,none_as_empty_string,strip_string_inputs,ascii_fold_string_output,sort_collection_output,dedupe_sequence_output,round_float_output,first_value_for_lists_output,ast_numeric_plus_one,ast_numeric_minus_one -> value:{'weird': '%ZZ'}; casefold_string_inputs -> value:{'weird': '%zz'}; ast_compare_boundary_flip -> value:{}",
+      "expected": {
+        "weird": "%ZZ"
+      },
+      "expected_error": null,
+      "expected_repr": "{'weird': '%ZZ'}",
+      "finding_type": "likely ambiguity",
+      "kind": "regression",
+      "kwargs": {},
+      "likely_failure_modes": [
+        "first-value vs multi-value parsing"
+      ],
+      "minimal_reproduction": "from querystring_utils import parse_querystring\n\nresult = parse_querystring(*['weird=%ZZ', False], **{})\nassert repr(result) == \"{'weird': '%ZZ'}\"",
+      "reason": "query timezone handling",
+      "source": "fuzz",
+      "test_name": "test_speccheck_generated_query_12_5",
+      "title": "Add regression for parse_querystring querystring parsing semantics",
+      "why_it_matters": "querystring parsing semantics produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        null,
+        false
+      ],
+      "candidate_outputs": {
+        "error:AttributeError": [
+          "ast_compare_boundary_flip"
+        ],
+        "error:TypeError": [
+          "none_is_invalid"
+        ],
+        "value:{}": [
+          "target_implementation",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "first_value_for_lists_output",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ]
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "disagreement_trigger": "args=[None, False], kwargs={} split candidates: ast_compare_boundary_flip -> error:AttributeError; none_is_invalid -> error:TypeError; target_implementation,none_as_empty_string,strip_string_inputs,casefold_string_inputs,ascii_fold_string_output,sort_collection_output,dedupe_sequence_output,round_float_output,first_value_for_lists_output,ast_numeric_plus_one,ast_numeric_minus_one -> value:{}",
+      "expected": {},
+      "expected_error": null,
+      "expected_repr": "{}",
+      "finding_type": "likely ambiguity",
+      "kind": "regression",
+      "kwargs": {},
+      "likely_failure_modes": [
+        "silent None coercion vs explicit rejection",
+        "exception type drift"
+      ],
+      "minimal_reproduction": "from querystring_utils import parse_querystring\n\nresult = parse_querystring(*[None, False], **{})\nassert repr(result) == '{}'",
+      "reason": "query None/null handling",
+      "source": "fuzz",
+      "test_name": "test_speccheck_generated_query_13_6",
+      "title": "Add regression for parse_querystring None/null handling",
+      "why_it_matters": "None/null handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        "a=1&a=2",
+        true
+      ],
+      "candidate_outputs": {
+        "value:{'a': '1'}": [
+          "first_value_for_lists_output"
+        ],
+        "value:{'a': ['1', '2']}": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_numeric_plus_one",
+          "ast_numeric_minus_one"
+        ],
+        "value:{}": [
+          "ast_compare_boundary_flip"
+        ]
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "disagreement_trigger": "args=['a=1&a=2', True], kwargs={} split candidates: first_value_for_lists_output -> value:{'a': '1'}; target_implementation,none_is_invalid,none_as_empty_string,strip_string_inputs,casefold_string_inputs,ascii_fold_string_output,sort_collection_output,dedupe_sequence_output,round_float_output,ast_numeric_plus_one,ast_numeric_minus_one -> value:{'a': ['1', '2']}; ast_compare_boundary_flip -> value:{}",
+      "expected": {
+        "a": [
+          "1",
+          "2"
+        ]
+      },
+      "expected_error": null,
+      "expected_repr": "{'a': ['1', '2']}",
+      "finding_type": "likely ambiguity",
+      "kind": "regression",
+      "kwargs": {},
+      "likely_failure_modes": [
+        "first-value vs multi-value parsing"
+      ],
+      "minimal_reproduction": "from querystring_utils import parse_querystring\n\nresult = parse_querystring(*['a=1&a=2', True], **{})\nassert repr(result) == \"{'a': ['1', '2']}\"",
+      "reason": "paired boundary values from signature",
+      "source": "fuzz",
+      "test_name": "test_speccheck_generated_pair_16_7",
+      "title": "Add regression for parse_querystring querystring parsing semantics",
+      "why_it_matters": "querystring parsing semantics produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    }
+  ],
+  "target": {
+    "docstring": "Parse a query string into strings or ordered lists for repeated keys.",
+    "name": "parse_querystring",
+    "path": "/Users/colinaulds/Desktop/projects/ensemble-speccheck/examples/realworld/querystring_utils.py",
+    "ref": "examples/realworld/querystring_utils.py::parse_querystring",
+    "signature": "parse_querystring(query: 'str | None', keep_blank: 'bool' = False) -> 'dict[str, object]'"
+  },
+  "tests_path": "examples/realworld/querystring_utils_tests.json",
+  "tool": "ensemble-speccheck",
+  "workflow": "python_function"
+}

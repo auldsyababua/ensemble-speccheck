@@ -1,0 +1,54 @@
+{
+  "mode": "spec_plus_implementation",
+  "target": {
+    "docstring": "Normalize a user-provided slash path for internal routing keys.",
+    "name": "normalize_path",
+    "path": "/Users/colinaulds/Desktop/projects/ensemble-speccheck/examples/realworld/string_utils.py",
+    "ref": "examples/realworld/string_utils.py::normalize_path",
+    "signature": "normalize_path(path: 'str | None', keep_trailing: 'bool' = False) -> 'str'"
+  },
+  "tests": [
+    {
+      "args": [
+        "a/../b",
+        false
+      ],
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected": "b",
+      "expected_error": null,
+      "expected_repr": "'b'",
+      "kwargs": {},
+      "name": "test_speccheck_generated_path_15_8",
+      "why": "dot segment semantics produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        "\u00fcmlaut/\u00df",
+        false
+      ],
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected": "\u00fcmlaut/\u00df",
+      "expected_error": null,
+      "expected_repr": "'\u00fcmlaut/\u00df'",
+      "kwargs": {},
+      "name": "test_speccheck_generated_path_16_9",
+      "why": "Unicode handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        null,
+        false
+      ],
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected": "",
+      "expected_error": null,
+      "expected_repr": "''",
+      "kwargs": {},
+      "name": "test_speccheck_generated_path_17_10",
+      "why": "None/null handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    }
+  ]
+}

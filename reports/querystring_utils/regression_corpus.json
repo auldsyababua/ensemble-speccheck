@@ -1,0 +1,80 @@
+{
+  "mode": "spec_plus_implementation",
+  "target": {
+    "docstring": "Parse a query string into strings or ordered lists for repeated keys.",
+    "name": "parse_querystring",
+    "path": "/Users/colinaulds/Desktop/projects/ensemble-speccheck/examples/realworld/querystring_utils.py",
+    "ref": "examples/realworld/querystring_utils.py::parse_querystring",
+    "signature": "parse_querystring(query: 'str | None', keep_blank: 'bool' = False) -> 'dict[str, object]'"
+  },
+  "tests": [
+    {
+      "args": [
+        "a=1&a=2",
+        false
+      ],
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected": {
+        "a": [
+          "1",
+          "2"
+        ]
+      },
+      "expected_error": null,
+      "expected_repr": "{'a': ['1', '2']}",
+      "kwargs": {},
+      "name": "test_speccheck_generated_query_8_4",
+      "why": "querystring parsing semantics produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        "weird=%ZZ",
+        false
+      ],
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected": {
+        "weird": "%ZZ"
+      },
+      "expected_error": null,
+      "expected_repr": "{'weird': '%ZZ'}",
+      "kwargs": {},
+      "name": "test_speccheck_generated_query_12_5",
+      "why": "querystring parsing semantics produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        null,
+        false
+      ],
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected": {},
+      "expected_error": null,
+      "expected_repr": "{}",
+      "kwargs": {},
+      "name": "test_speccheck_generated_query_13_6",
+      "why": "None/null handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        "a=1&a=2",
+        true
+      ],
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected": {
+        "a": [
+          "1",
+          "2"
+        ]
+      },
+      "expected_error": null,
+      "expected_repr": "{'a': ['1', '2']}",
+      "kwargs": {},
+      "name": "test_speccheck_generated_pair_16_7",
+      "why": "querystring parsing semantics produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    }
+  ]
+}

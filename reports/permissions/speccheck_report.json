@@ -1,0 +1,1366 @@
+{
+  "ambiguity_analysis": [
+    {
+      "confidence_score": 0.6,
+      "disagreement_count": 15,
+      "example": "args=[{}, {}, ''], kwargs={}",
+      "feature": "empty value handling",
+      "message": "Behavior around empty value handling appears underspecified."
+    },
+    {
+      "confidence_score": 0.7,
+      "disagreement_count": 4,
+      "example": "args=[{'id': 1, 'role': 'user'}, {'owner_id': 2, 'public': True}, 'read'], kwargs={}",
+      "feature": "baseline behavior",
+      "message": "Behavior around baseline behavior appears underspecified."
+    },
+    {
+      "confidence_score": 0.6,
+      "disagreement_count": 3,
+      "example": "args=[None, {}, ''], kwargs={}",
+      "feature": "None/null handling",
+      "message": "None/null handling is not pinned down by tests or spec text."
+    },
+    {
+      "confidence_score": 0.6,
+      "disagreement_count": 3,
+      "example": "args=[None, {}, ''], kwargs={}",
+      "feature": "exception behavior",
+      "message": "Behavior around exception behavior appears underspecified."
+    }
+  ],
+  "candidate_failure_summary": [
+    {
+      "candidate": "invert_boolean_output",
+      "description": "Inverts boolean output to expose weak boolean assertions.",
+      "error_count": 0,
+      "expected_mismatch_count": 4,
+      "implementation_class": "boolean_boundary_change",
+      "minority_output_count": 20
+    },
+    {
+      "candidate": "ast_compare_boundary_flip",
+      "description": "AST-level mutation of can_access: ast compare boundary flip.",
+      "error_count": 0,
+      "expected_mismatch_count": 3,
+      "implementation_class": "boundary_condition_change",
+      "minority_output_count": 5
+    },
+    {
+      "candidate": "ast_bool_operator_flip",
+      "description": "AST-level mutation of can_access: ast bool operator flip.",
+      "error_count": 2,
+      "expected_mismatch_count": 1,
+      "implementation_class": "boolean_logic_change",
+      "minority_output_count": 10
+    },
+    {
+      "candidate": "none_is_invalid",
+      "description": "Raises TypeError when any input contains None.",
+      "error_count": 3,
+      "expected_mismatch_count": 0,
+      "implementation_class": "none_handling_change",
+      "minority_output_count": 3
+    },
+    {
+      "candidate": "target_implementation",
+      "description": "The imported target function.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "real_implementation",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "none_as_empty_string",
+      "description": "Treats None inputs as empty strings before calling the target.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "none_handling_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "strip_string_inputs",
+      "description": "Strips leading and trailing whitespace from all string inputs.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "whitespace_normalization_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "casefold_string_inputs",
+      "description": "Case-folds string inputs before calling the target.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "unicode_case_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "ascii_fold_string_output",
+      "description": "Normalizes Unicode output to ASCII-compatible text.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "unicode_normalization_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "sort_collection_output",
+      "description": "Sorts list-like and mapping-like output recursively.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "ordering_instability_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "dedupe_sequence_output",
+      "description": "Removes repeated values from list-like output recursively.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "deduplication_change",
+      "minority_output_count": 0
+    },
+    {
+      "candidate": "round_float_output",
+      "description": "Rounds floating-point output recursively to two decimal places.",
+      "error_count": 0,
+      "expected_mismatch_count": 0,
+      "implementation_class": "float_precision_change",
+      "minority_output_count": 0
+    }
+  ],
+  "confidence_summary": {
+    "candidate_count": 12,
+    "candidate_expected_mismatch_count": 4,
+    "case_count": 48,
+    "confidence": "exploratory",
+    "disagreement_count": 20,
+    "expected_violation_count": 0,
+    "finding_counts": {
+      "likely ambiguity": 16,
+      "weak disagreement": 4
+    },
+    "high_confidence_count": 0,
+    "stable_case_count": 28
+  },
+  "minimal_counterexamples": [
+    {
+      "case": {
+        "args": [
+          {
+            "id": 1,
+            "role": "user"
+          },
+          {
+            "owner_id": 2,
+            "public": true
+          },
+          "read"
+        ],
+        "kwargs": {},
+        "name": "public_read",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.7,
+      "expected_mismatches": [
+        "invert_boolean_output",
+        "ast_compare_boundary_flip"
+      ],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "value:False": [
+          "invert_boolean_output",
+          "ast_compare_boundary_flip"
+        ],
+        "value:True": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {
+            "id": 1,
+            "role": "user"
+          },
+          {
+            "owner_id": 1,
+            "public": false
+          },
+          "write"
+        ],
+        "kwargs": {},
+        "name": "owner_write",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.7,
+      "expected_mismatches": [
+        "invert_boolean_output",
+        "ast_compare_boundary_flip"
+      ],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "value:False": [
+          "invert_boolean_output",
+          "ast_compare_boundary_flip"
+        ],
+        "value:True": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {
+            "id": 1,
+            "role": "admin"
+          },
+          {
+            "denied_user_ids": [
+              1
+            ],
+            "owner_id": 2,
+            "public": true
+          },
+          "delete"
+        ],
+        "kwargs": {},
+        "name": "denied_admin",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.7,
+      "expected_mismatches": [
+        "invert_boolean_output",
+        "ast_compare_boundary_flip"
+      ],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "value:False": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip"
+        ],
+        "value:True": [
+          "invert_boolean_output",
+          "ast_compare_boundary_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {
+            "disabled": true,
+            "id": 1,
+            "role": "admin"
+          },
+          {
+            "owner_id": 2,
+            "public": true
+          },
+          "read"
+        ],
+        "kwargs": {},
+        "name": "disabled_admin",
+        "reason": "",
+        "source": "tests"
+      },
+      "confidence_label": "candidate rejected by provided tests",
+      "confidence_score": 0.7,
+      "expected_mismatches": [
+        "invert_boolean_output",
+        "ast_bool_operator_flip"
+      ],
+      "features": [
+        "baseline behavior"
+      ],
+      "finding_type": "weak disagreement",
+      "outputs": {
+        "value:False": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip"
+        ],
+        "value:True": [
+          "invert_boolean_output",
+          "ast_bool_operator_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {},
+          {},
+          ""
+        ],
+        "kwargs": {},
+        "name": "generated_baseline",
+        "reason": "baseline generated from function signature",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "empty value handling"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "value:False": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip"
+        ],
+        "value:True": [
+          "invert_boolean_output",
+          "ast_bool_operator_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {
+            "id": 1,
+            "role": "user"
+          },
+          {},
+          ""
+        ],
+        "kwargs": {},
+        "name": "generated_user_6",
+        "reason": "user generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "empty value handling"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "value:False": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ],
+        "value:True": [
+          "invert_boolean_output"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {
+            "id": 1,
+            "role": "admin"
+          },
+          {},
+          ""
+        ],
+        "kwargs": {},
+        "name": "generated_user_7",
+        "reason": "user generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "empty value handling"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "value:False": [
+          "invert_boolean_output",
+          "ast_compare_boundary_flip"
+        ],
+        "value:True": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {
+            "id": 2,
+            "role": "owner"
+          },
+          {},
+          ""
+        ],
+        "kwargs": {},
+        "name": "generated_user_8",
+        "reason": "user generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "empty value handling"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "value:False": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ],
+        "value:True": [
+          "invert_boolean_output"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {
+            "disabled": true
+          },
+          {},
+          ""
+        ],
+        "kwargs": {},
+        "name": "generated_user_9",
+        "reason": "user generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "empty value handling"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "value:False": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip"
+        ],
+        "value:True": [
+          "invert_boolean_output",
+          "ast_bool_operator_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          null,
+          {},
+          ""
+        ],
+        "kwargs": {},
+        "name": "generated_user_10",
+        "reason": "user None/null handling",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "None/null handling",
+        "empty value handling",
+        "exception behavior"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "error:AttributeError": [
+          "ast_bool_operator_flip"
+        ],
+        "error:TypeError": [
+          "none_is_invalid"
+        ],
+        "value:False": [
+          "target_implementation",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip"
+        ],
+        "value:True": [
+          "invert_boolean_output"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {},
+          {
+            "id": 1,
+            "role": "user"
+          },
+          ""
+        ],
+        "kwargs": {},
+        "name": "generated_resource_11",
+        "reason": "resource generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "empty value handling"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "value:False": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip"
+        ],
+        "value:True": [
+          "invert_boolean_output",
+          "ast_bool_operator_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {},
+          {
+            "id": 1,
+            "role": "admin"
+          },
+          ""
+        ],
+        "kwargs": {},
+        "name": "generated_resource_12",
+        "reason": "resource generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "empty value handling"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "value:False": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip"
+        ],
+        "value:True": [
+          "invert_boolean_output",
+          "ast_bool_operator_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {},
+          {
+            "id": 2,
+            "role": "owner"
+          },
+          ""
+        ],
+        "kwargs": {},
+        "name": "generated_resource_13",
+        "reason": "resource generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "empty value handling"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "value:False": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip"
+        ],
+        "value:True": [
+          "invert_boolean_output",
+          "ast_bool_operator_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {},
+          {
+            "disabled": true
+          },
+          ""
+        ],
+        "kwargs": {},
+        "name": "generated_resource_14",
+        "reason": "resource generated edge value",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "empty value handling"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "value:False": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip"
+        ],
+        "value:True": [
+          "invert_boolean_output",
+          "ast_bool_operator_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {},
+          null,
+          ""
+        ],
+        "kwargs": {},
+        "name": "generated_resource_15",
+        "reason": "resource None/null handling",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "None/null handling",
+        "empty value handling",
+        "exception behavior"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "error:AttributeError": [
+          "ast_bool_operator_flip"
+        ],
+        "error:TypeError": [
+          "none_is_invalid"
+        ],
+        "value:False": [
+          "target_implementation",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip"
+        ],
+        "value:True": [
+          "invert_boolean_output"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {},
+          {},
+          null
+        ],
+        "kwargs": {},
+        "name": "generated_action_21",
+        "reason": "action None/null handling",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "None/null handling",
+        "exception behavior"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "error:TypeError": [
+          "none_is_invalid"
+        ],
+        "value:False": [
+          "target_implementation",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip"
+        ],
+        "value:True": [
+          "invert_boolean_output",
+          "ast_bool_operator_flip"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {
+            "id": 1,
+            "role": "user"
+          },
+          {
+            "id": 1,
+            "role": "user"
+          },
+          ""
+        ],
+        "kwargs": {},
+        "name": "generated_pair_31",
+        "reason": "paired boundary values from signature",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "empty value handling"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "value:False": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ],
+        "value:True": [
+          "invert_boolean_output"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {
+            "id": 1,
+            "role": "user"
+          },
+          {
+            "id": 1,
+            "role": "admin"
+          },
+          ""
+        ],
+        "kwargs": {},
+        "name": "generated_pair_32",
+        "reason": "paired boundary values from signature",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "empty value handling"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "value:False": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ],
+        "value:True": [
+          "invert_boolean_output"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {
+            "id": 1,
+            "role": "user"
+          },
+          {
+            "id": 2,
+            "role": "owner"
+          },
+          ""
+        ],
+        "kwargs": {},
+        "name": "generated_pair_33",
+        "reason": "paired boundary values from signature",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "empty value handling"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "value:False": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ],
+        "value:True": [
+          "invert_boolean_output"
+        ]
+      }
+    },
+    {
+      "case": {
+        "args": [
+          {
+            "id": 1,
+            "role": "admin"
+          },
+          {
+            "id": 1,
+            "role": "user"
+          },
+          ""
+        ],
+        "kwargs": {},
+        "name": "generated_pair_34",
+        "reason": "paired boundary values from signature",
+        "source": "fuzz"
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected_mismatches": [],
+      "features": [
+        "empty value handling"
+      ],
+      "finding_type": "likely ambiguity",
+      "outputs": {
+        "value:False": [
+          "invert_boolean_output",
+          "ast_compare_boundary_flip"
+        ],
+        "value:True": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip"
+        ]
+      }
+    }
+  ],
+  "mode": "spec_plus_implementation",
+  "seed": 7,
+  "spec": {
+    "declared_terms": [],
+    "domain": "generic",
+    "path": "examples/realworld/permissions_spec.md",
+    "title": "Permissions Logic"
+  },
+  "stable_behaviors": [
+    {
+      "args": [
+        {},
+        {},
+        "read"
+      ],
+      "case": "generated_baseline",
+      "kwargs": {},
+      "reason": "baseline generated from function signature",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        {
+          "id": 1,
+          "role": "user"
+        },
+        {},
+        "read"
+      ],
+      "case": "generated_user_6",
+      "kwargs": {},
+      "reason": "user generated edge value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        {
+          "id": 1,
+          "role": "admin"
+        },
+        {},
+        "read"
+      ],
+      "case": "generated_user_7",
+      "kwargs": {},
+      "reason": "user generated edge value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        {
+          "id": 2,
+          "role": "owner"
+        },
+        {},
+        "read"
+      ],
+      "case": "generated_user_8",
+      "kwargs": {},
+      "reason": "user generated edge value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        {
+          "disabled": true
+        },
+        {},
+        "read"
+      ],
+      "case": "generated_user_9",
+      "kwargs": {},
+      "reason": "user generated edge value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        null,
+        {},
+        "read"
+      ],
+      "case": "generated_user_10",
+      "kwargs": {},
+      "reason": "user None/null handling",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        {},
+        {
+          "id": 1,
+          "role": "user"
+        },
+        "read"
+      ],
+      "case": "generated_resource_11",
+      "kwargs": {},
+      "reason": "resource generated edge value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        {},
+        {
+          "id": 1,
+          "role": "admin"
+        },
+        "read"
+      ],
+      "case": "generated_resource_12",
+      "kwargs": {},
+      "reason": "resource generated edge value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        {},
+        {
+          "id": 2,
+          "role": "owner"
+        },
+        "read"
+      ],
+      "case": "generated_resource_13",
+      "kwargs": {},
+      "reason": "resource generated edge value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        {},
+        {
+          "disabled": true
+        },
+        "read"
+      ],
+      "case": "generated_resource_14",
+      "kwargs": {},
+      "reason": "resource generated edge value",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        {},
+        null,
+        "read"
+      ],
+      "case": "generated_resource_15",
+      "kwargs": {},
+      "reason": "resource None/null handling",
+      "source": "fuzz"
+    },
+    {
+      "args": [
+        {},
+        {},
+        "write"
+      ],
+      "case": "generated_action_16",
+      "kwargs": {},
+      "reason": "action generated edge value",
+      "source": "fuzz"
+    }
+  ],
+  "suggested_tests": [
+    {
+      "args": [
+        {},
+        {},
+        ""
+      ],
+      "candidate_outputs": {
+        "value:False": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip"
+        ],
+        "value:True": [
+          "invert_boolean_output",
+          "ast_bool_operator_flip"
+        ]
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "disagreement_trigger": "args=[{}, {}, ''], kwargs={} split candidates: target_implementation,none_is_invalid,none_as_empty_string,strip_string_inputs,casefold_string_inputs,ascii_fold_string_output,sort_collection_output,dedupe_sequence_output,round_float_output,ast_compare_boundary_flip -> value:False; invert_boolean_output,ast_bool_operator_flip -> value:True",
+      "expected": false,
+      "expected_error": null,
+      "expected_repr": "False",
+      "finding_type": "likely ambiguity",
+      "kind": "regression",
+      "kwargs": {},
+      "likely_failure_modes": [
+        "underspecified edge-case semantics"
+      ],
+      "minimal_reproduction": "from permissions import can_access\n\nresult = can_access(*[{}, {}, ''], **{})\nassert repr(result) == 'False'",
+      "reason": "baseline generated from function signature",
+      "source": "fuzz",
+      "test_name": "test_speccheck_generated_baseline_5",
+      "title": "Add regression for can_access empty value handling",
+      "why_it_matters": "empty value handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        {
+          "id": 1,
+          "role": "user"
+        },
+        {},
+        ""
+      ],
+      "candidate_outputs": {
+        "value:False": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip",
+          "ast_bool_operator_flip"
+        ],
+        "value:True": [
+          "invert_boolean_output"
+        ]
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "disagreement_trigger": "args=[{'id': 1, 'role': 'user'}, {}, ''], kwargs={} split candidates: target_implementation,none_is_invalid,none_as_empty_string,strip_string_inputs,casefold_string_inputs,ascii_fold_string_output,sort_collection_output,dedupe_sequence_output,round_float_output,ast_compare_boundary_flip,ast_bool_operator_flip -> value:False; invert_boolean_output -> value:True",
+      "expected": false,
+      "expected_error": null,
+      "expected_repr": "False",
+      "finding_type": "likely ambiguity",
+      "kind": "regression",
+      "kwargs": {},
+      "likely_failure_modes": [
+        "underspecified edge-case semantics"
+      ],
+      "minimal_reproduction": "from permissions import can_access\n\nresult = can_access(*[{'id': 1, 'role': 'user'}, {}, ''], **{})\nassert repr(result) == 'False'",
+      "reason": "user generated edge value",
+      "source": "fuzz",
+      "test_name": "test_speccheck_generated_user_6_6",
+      "title": "Add regression for can_access empty value handling",
+      "why_it_matters": "empty value handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        {
+          "id": 1,
+          "role": "admin"
+        },
+        {},
+        ""
+      ],
+      "candidate_outputs": {
+        "value:False": [
+          "invert_boolean_output",
+          "ast_compare_boundary_flip"
+        ],
+        "value:True": [
+          "target_implementation",
+          "none_is_invalid",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_bool_operator_flip"
+        ]
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "disagreement_trigger": "args=[{'id': 1, 'role': 'admin'}, {}, ''], kwargs={} split candidates: invert_boolean_output,ast_compare_boundary_flip -> value:False; target_implementation,none_is_invalid,none_as_empty_string,strip_string_inputs,casefold_string_inputs,ascii_fold_string_output,sort_collection_output,dedupe_sequence_output,round_float_output,ast_bool_operator_flip -> value:True",
+      "expected": true,
+      "expected_error": null,
+      "expected_repr": "True",
+      "finding_type": "likely ambiguity",
+      "kind": "regression",
+      "kwargs": {},
+      "likely_failure_modes": [
+        "underspecified edge-case semantics"
+      ],
+      "minimal_reproduction": "from permissions import can_access\n\nresult = can_access(*[{'id': 1, 'role': 'admin'}, {}, ''], **{})\nassert repr(result) == 'True'",
+      "reason": "user generated edge value",
+      "source": "fuzz",
+      "test_name": "test_speccheck_generated_user_7_7",
+      "title": "Add regression for can_access empty value handling",
+      "why_it_matters": "empty value handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        null,
+        {},
+        ""
+      ],
+      "candidate_outputs": {
+        "error:AttributeError": [
+          "ast_bool_operator_flip"
+        ],
+        "error:TypeError": [
+          "none_is_invalid"
+        ],
+        "value:False": [
+          "target_implementation",
+          "none_as_empty_string",
+          "strip_string_inputs",
+          "casefold_string_inputs",
+          "ascii_fold_string_output",
+          "sort_collection_output",
+          "dedupe_sequence_output",
+          "round_float_output",
+          "ast_compare_boundary_flip"
+        ],
+        "value:True": [
+          "invert_boolean_output"
+        ]
+      },
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "disagreement_trigger": "args=[None, {}, ''], kwargs={} split candidates: ast_bool_operator_flip -> error:AttributeError; none_is_invalid -> error:TypeError; target_implementation,none_as_empty_string,strip_string_inputs,casefold_string_inputs,ascii_fold_string_output,sort_collection_output,dedupe_sequence_output,round_float_output,ast_compare_boundary_flip -> value:False; invert_boolean_output -> value:True",
+      "expected": false,
+      "expected_error": null,
+      "expected_repr": "False",
+      "finding_type": "likely ambiguity",
+      "kind": "regression",
+      "kwargs": {},
+      "likely_failure_modes": [
+        "silent None coercion vs explicit rejection",
+        "exception type drift"
+      ],
+      "minimal_reproduction": "from permissions import can_access\n\nresult = can_access(*[None, {}, ''], **{})\nassert repr(result) == 'False'",
+      "reason": "user None/null handling",
+      "source": "fuzz",
+      "test_name": "test_speccheck_generated_user_10_10",
+      "title": "Add regression for can_access None/null handling",
+      "why_it_matters": "None/null handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    }
+  ],
+  "target": {
+    "docstring": "Return whether a user may perform an action on a resource.",
+    "name": "can_access",
+    "path": "/Users/colinaulds/Desktop/projects/ensemble-speccheck/examples/realworld/permissions.py",
+    "ref": "examples/realworld/permissions.py::can_access",
+    "signature": "can_access(user: 'dict[str, object] | None', resource: 'dict[str, object]', action: 'str') -> 'bool'"
+  },
+  "tests_path": "examples/realworld/permissions_tests.json",
+  "tool": "ensemble-speccheck",
+  "workflow": "python_function"
+}

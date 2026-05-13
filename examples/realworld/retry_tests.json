@@ -1,0 +1,22 @@
+[
+  {
+    "name": "three_attempts_have_two_delays",
+    "args": [3],
+    "expected": [0.1, 0.2]
+  },
+  {
+    "name": "cap_is_applied",
+    "args": [5, 1.0, 3.0, 2.0],
+    "expected": [1.0, 2.0, 2.0, 2.0]
+  },
+  {
+    "name": "one_attempt_has_no_delays",
+    "args": [1],
+    "expected": []
+  },
+  {
+    "name": "invalid_base_delay",
+    "args": [3, 0],
+    "expected_error": "ValueError"
+  }
+]

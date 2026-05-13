@@ -1,0 +1,44 @@
+{
+  "mode": "spec_plus_implementation",
+  "target": {
+    "docstring": "Parse a URL-ish string into normalized pieces used by link validation.",
+    "name": "parse_url",
+    "path": "/Users/colinaulds/Desktop/projects/ensemble-speccheck/examples/realworld/url_utils.py",
+    "ref": "examples/realworld/url_utils.py::parse_url",
+    "signature": "parse_url(url: 'str') -> 'dict[str, object]'"
+  },
+  "tests": [
+    {
+      "args": [
+        "\u00fcmlaut/\u00df"
+      ],
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected": {
+        "host": "\u00fcmlaut",
+        "path": "/\u00df",
+        "port": null,
+        "query": "",
+        "scheme": "https"
+      },
+      "expected_error": null,
+      "expected_repr": "{'host': '\u00fcmlaut', 'path': '/\u00df', 'port': None, 'query': '', 'scheme': 'https'}",
+      "kwargs": {},
+      "name": "test_speccheck_generated_url_14_2",
+      "why": "Unicode handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        null
+      ],
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected": null,
+      "expected_error": "TypeError",
+      "expected_repr": "None",
+      "kwargs": {},
+      "name": "test_speccheck_generated_url_15_3",
+      "why": "None/null handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    }
+  ]
+}

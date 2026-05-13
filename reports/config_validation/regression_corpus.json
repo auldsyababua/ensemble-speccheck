@@ -1,0 +1,56 @@
+{
+  "mode": "spec_plus_implementation",
+  "target": {
+    "docstring": "Validate and normalize a service config dictionary.",
+    "name": "validate_config",
+    "path": "/Users/colinaulds/Desktop/projects/ensemble-speccheck/examples/realworld/config_validation.py",
+    "ref": "examples/realworld/config_validation.py::validate_config",
+    "signature": "validate_config(config: 'dict[str, object] | None') -> 'dict[str, object]'"
+  },
+  "tests": [
+    {
+      "args": [
+        {
+          "timeout": null
+        }
+      ],
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected": {
+        "errors": [
+          "host required",
+          "timeout must be positive"
+        ],
+        "normalized": {
+          "debug": false,
+          "port": 80
+        },
+        "ok": false
+      },
+      "expected_error": null,
+      "expected_repr": "{'errors': ['host required', 'timeout must be positive'], 'normalized': {'debug': False, 'port': 80}, 'ok': False}",
+      "kwargs": {},
+      "name": "test_speccheck_generated_config_9_1",
+      "why": "None/null handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    },
+    {
+      "args": [
+        null
+      ],
+      "confidence_label": "likely ambiguity",
+      "confidence_score": 0.6,
+      "expected": {
+        "errors": [
+          "config required"
+        ],
+        "normalized": {},
+        "ok": false
+      },
+      "expected_error": null,
+      "expected_repr": "{'errors': ['config required'], 'normalized': {}, 'ok': False}",
+      "kwargs": {},
+      "name": "test_speccheck_generated_config_10_2",
+      "why": "None/null handling produced different plausible outputs, which is exactly where regressions and review confusion tend to hide."
+    }
+  ]
+}
